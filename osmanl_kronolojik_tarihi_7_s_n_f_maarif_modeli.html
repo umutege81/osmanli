@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osmanlı Kronolojik Tarihi - 7. Sınıf Maarif Modeli</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ottoman: {
+              navy: '#1C110A',
+              deep: '#2B1A10',
+              tile: '#3D2516',
+              crimson: '#8B261D',
+              cream: '#F7EFE1',
+              parchment: '#EFE3CC',
+              gold: '#D4AF37',
+              goldLight: '#F3DC94',
+              ink: '#1C140E',
+              muted: '#5A4636'
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --font-scale: 1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #1C110A;
+      color: #1C140E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .smartboard-safe {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Fatih Sultan Mehmet & Saray Temalı Doku */
+    .ottoman-pattern {
+      background-color: #1C110A;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(139, 38, 29, 0.24) 0%, transparent 45%),
+        linear-gradient(135deg, rgba(43, 26, 16, 0.94), rgba(28, 17, 10, 0.98));
+    }
+
+    .parchment-panel {
+      background: linear-gradient(180deg, #FBF6EC 0%, #F4E9D4 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    /* Sağ Üst Sabit Yapımcı Rozeti */
+    .producer-badge {
+      position: fixed;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 60;
+      background: linear-gradient(135deg, #2B1A10 0%, #1C110A 100%);
+      color: #F3DC94;
+      border: 2px solid #D4AF37;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+
+    /* Taşma Korumalı Tablo Yapısı */
+    .table-safe-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      border-radius: 1rem;
+    }
+
+    table.fixed-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+    }
+
+    table.fixed-table th,
+    table.fixed-table td {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      vertical-align: top;
+    }
+
+    /* Yatay Kronolojik Padişah Zaman Çizgisi */
+    @keyframes sultanBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes sultanPulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65); }
+      70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+
+    .sultan-timeline-track,
+    .sultan-track {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 1rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      padding: 1.25rem 0.75rem 1.5rem 0.75rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .sultan-timeline-track::before,
+    .sultan-track::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 4.55rem;
+      height: 4px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), #D4AF37 20%, #8B261D 50%, #D4AF37 80%, rgba(212, 175, 55, 0.2));
+      border-radius: 999px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .sultan-node,
+    .sultan-card-btn {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 185px;
+      min-width: 175px;
+      max-width: 195px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .sultan-node:hover,
+    .sultan-card-btn:hover {
+      transform: translateY(-5px);
+    }
+
+    .sultan-node.is-selected,
+    .sultan-card-btn.is-selected {
+      animation: sultanPulse 1.8s infinite;
+    }
+
+    .sultan-portrait-frame,
+    .sultan-avatar-ring {
+      width: 5.25rem;
+      height: 5.25rem;
+      border-radius: 999px;
+      padding: 3px;
+      background: linear-gradient(135deg, #F3DC94, #D4AF37, #8B261D);
+      animation: sultanBob 4s ease-in-out infinite;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .sultan-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background-color: #1C110A;
+      border: 2px solid #2B1A10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 3D Kavram Kartları */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 14rem;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Akıllı Tahta Slayt Görünümü: Her Zaman Görünürlük Koruması */
+    #slideModeView {
+      position: fixed;
+      inset: 4.5rem 0 0 0;
+      height: calc(100dvh - 4.5rem);
+      max-height: calc(100vh - 4.5rem);
+      z-index: 40;
+      background-color: #1C110A;
+      overflow: hidden;
+    }
+
+    #slideModeView:not(.hidden) {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: space-between;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    #slideStageArea {
+      flex: 1 1 auto;
+      min-height: 0;
+      min-width: 0;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #drawingCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      touch-action: none;
+    }
+
+    #laserDot {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #ffffff 15%, #ef4444 55%, rgba(239, 68, 68, 0) 100%);
+      box-shadow: 0 0 14px 4px rgba(239, 68, 68, 0.85);
+      pointer-events: none;
+      z-index: 70;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+  </style>
+</head>
+<body class="smartboard-safe">
+
+  <!-- SAĞ ÜST SABİT YAPIMCI ROZETİ -->
+  <div id="topRightProducerBadge" class="producer-badge px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold tracking-wide flex items-center gap-2 select-none">
+    <i class="fa-solid fa-crown text-ottoman-gold"></i>
+    <span>Yapımcı: Umut Ege</span>
+  </div>
+
+  <!-- Lazer İşaretçi Noktası -->
+  <div id="laserDot" aria-hidden="true"></div>
+
+  <!-- ÜST KONTROL ÇUBUĞU -->
+  <header class="sticky top-0 z-30 bg-ottoman-navy/95 backdrop-blur-md border-b-2 border-ottoman-gold/70 px-3 sm:px-6 py-2.5 shadow-xl smartboard-safe">
+    <div class="max-w-7xl mx-auto pr-36 sm:pr-44 flex flex-wrap items-center justify-between gap-2">
+      <!-- Marka Başlığı -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ottoman-gold to-amber-600 text-ottoman-navy flex items-center justify-center font-display font-extrabold text-lg shadow shrink-0">
+          <i class="fa-solid fa-mosque"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-display text-sm sm:text-lg font-extrabold text-ottoman-goldLight truncate">
+            Osmanlı Kronolojik Tarihi
+          </div>
+          <div class="text-[11px] text-amber-100/80 truncate">
+            7. Sınıf • 2026–2027 Maarif Modeli (Ortak Mirasımız)
+          </div>
+        </div>
+      </div>
+
+      <!-- Mod ve Ekran Kontrolleri -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div class="inline-flex rounded-xl bg-ottoman-deep p-1 border border-ottoman-gold/40">
+          <button type="button" id="btnSiteMode" onclick="switchMode('site')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-ottoman-gold text-ottoman-navy transition flex items-center gap-1.5">
+            <i class="fa-solid fa-timeline"></i>
+            <span>Zaman Tüneli</span>
+          </button>
+          <button type="button" id="btnSlideMode" onclick="switchMode('slide')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-ottoman-goldLight hover:bg-ottoman-tile transition flex items-center gap-1.5">
+            <i class="fa-solid fa-person-chalkboard"></i>
+            <span>Slayt Modu</span>
+          </button>
+        </div>
+
+        <!-- Yazı Boyutlandırma (A- / %100 / A+) -->
+        <div class="hidden md:flex items-center bg-ottoman-deep p-1 rounded-xl border border-ottoman-gold/40 gap-1">
+          <button type="button" onclick="adjustZoom(-0.1)" class="px-2 py-1 rounded-lg text-xs font-extrabold text-white hover:bg-ottoman-tile transition" title="Yazıyı Küçült">A-</button>
+          <button type="button" onclick="resetZoom()" id="headerZoomDisplay" class="px-2 py-1 rounded-lg text-xs font-bold text-ottoman-goldLight hover:bg-ottoman-tile transition" title="Varsayılan Boyut">%100</button>
+          <button type="button" onclick="adjustZoom(0.1)" class="px-2 py-1 rounded-lg text-xs font-extrabold text-white hover:bg-ottoman-tile transition" title="Yazıyı Büyüt">A+</button>
+        </div>
+
+        <button type="button" onclick="goToQuizSection()" class="px-3 py-2 rounded-xl bg-ottoman-crimson hover:bg-red-800 text-white border border-ottoman-gold/50 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <span class="hidden sm:inline">Sınav (10 Soru)</span>
+        </button>
+
+        <button type="button" onclick="toggleScreenFullscreen()" class="px-3 py-2 rounded-xl bg-ottoman-tile hover:bg-ottoman-gold hover:text-ottoman-navy text-ottoman-goldLight border border-ottoman-gold/40 text-xs sm:text-sm font-bold transition flex items-center gap-1.5" title="Tam Ekran (F)">
+          <i class="fa-solid fa-expand"></i>
+          <span class="hidden lg:inline">Tam Ekran</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. ZAMAN TÜNELİ (SİTE MODU)                                           -->
+  <!-- ===================================================================== -->
+  <main id="siteModeView" class="w-full smartboard-safe">
+
+    <!-- Kahraman (Hero) Bölümü -->
+    <section class="ottoman-pattern text-white border-b-4 border-ottoman-gold py-12 sm:py-16 px-4 sm:px-6 lg:px-8 smartboard-safe">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5 min-w-0">
+          <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-ottoman-gold/15 border border-ottoman-gold/60 text-ottoman-goldLight text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-scroll text-ottoman-gold"></i>
+            <span>7. Sınıf Sosyal Bilgiler • 2026–2027 Türkiye Yüzyılı Maarif Modeli</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+            Beylikten Cihan Devletine: <span class="text-ottoman-gold">Osmanlı Kronolojik Tarihi</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-amber-100/90 leading-relaxed max-w-3xl">
+            1299’da Söğüt’te filizlenen Osmanlı Beyliği’nin; adalet, hoşgörü (istimalet), iskân, bilim, sanat ve teşkilatlanma gücüyle üç kıtaya yayılan altı asırlık kronolojik yolculuğunu akıllı tahta ve bireysel çalışma için keşfedin.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#bolum-padisahlar" class="px-5 py-3 rounded-xl bg-ottoman-gold hover:bg-amber-400 text-ottoman-navy font-extrabold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-crown"></i>
+              <span>Padişah Kronolojisi</span>
+            </a>
+            <button type="button" onclick="switchMode('slide')" class="px-5 py-3 rounded-xl bg-ottoman-crimson hover:bg-red-800 text-white border border-ottoman-gold/60 font-extrabold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-person-chalkboard"></i>
+              <span>Akıllı Tahta Slayt Modunu Aç</span>
+            </button>
+            <a href="#bolum-sinav" class="px-5 py-3 rounded-xl bg-ottoman-tile hover:bg-amber-900/70 text-ottoman-goldLight border border-ottoman-gold/50 font-bold text-sm sm:text-base transition flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square"></i>
+              <span>10 Soruluk Sınava Git</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Fatih Sultan Mehmet & Maarif Vurgu Kartı -->
+        <div class="lg:col-span-4 bg-ottoman-deep/95 border-2 border-ottoman-gold rounded-3xl p-6 shadow-2xl space-y-4 min-w-0">
+          <div class="flex items-center gap-3.5">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-ottoman-crimson to-ottoman-navy border-2 border-ottoman-gold flex items-center justify-center text-ottoman-gold text-2xl shrink-0">
+              <i class="fa-solid fa-chess-king"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-gold">Çağ Açan Hükümdar</span>
+              <h2 class="font-display text-xl font-extrabold text-white">Fatih Sultan Mehmet</h2>
+              <p class="text-xs text-amber-100/80">1453 İstanbul Fethi • Bilim & Sanat</p>
+            </div>
+          </div>
+          <blockquote class="bg-ottoman-navy/90 border-l-4 border-ottoman-gold p-3.5 rounded-r-xl text-sm text-amber-100 italic">
+            “Ya ben İstanbul’u alırım, ya İstanbul beni alır.”
+          </blockquote>
+          <div class="grid grid-cols-2 gap-2.5 text-center pt-1">
+            <div class="bg-ottoman-tile/80 rounded-xl p-2.5 border border-ottoman-gold/30">
+              <div class="font-display text-xl font-extrabold text-ottoman-gold">1299–1922</div>
+              <div class="text-[11px] text-amber-100/80">Altı Asırlık Tarih</div>
+            </div>
+            <div class="bg-ottoman-tile/80 rounded-xl p-2.5 border border-ottoman-gold/30">
+              <div class="font-display text-xl font-extrabold text-ottoman-gold">100 Puan</div>
+              <div class="text-[11px] text-amber-100/80">10 Soruluk Değerlendirme</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hızlı Bölüm Navigasyonu -->
+    <nav aria-label="Kronolojik Bölümler" class="bg-ottoman-parchment border-b border-ottoman-gold/50 py-3 px-4 sm:px-6 sticky top-[3.75rem] z-20 shadow-sm smartboard-safe">
+      <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto pb-1">
+        <a href="#bolum-padisahlar" class="px-3.5 py-1.5 rounded-lg bg-ottoman-navy text-ottoman-gold hover:bg-ottoman-tile text-xs sm:text-sm font-bold whitespace-nowrap border border-ottoman-gold transition">
+          <i class="fa-solid fa-crown mr-1"></i> Padişah Çizgisi
+        </a>
+        <a href="#bolum-kurulus" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-ottoman-navy hover:text-white text-xs sm:text-sm font-bold text-ottoman-navy whitespace-nowrap border border-ottoman-gold/40 transition">
+          1299 Kuruluş
+        </a>
+        <a href="#bolum-fetih-yukselme" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-ottoman-navy hover:text-white text-xs sm:text-sm font-bold text-ottoman-navy whitespace-nowrap border border-ottoman-gold/40 transition">
+          1453 Fetih & Yükselme
+        </a>
+        <a href="#bolum-islahat" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-ottoman-navy hover:text-white text-xs sm:text-sm font-bold text-ottoman-navy whitespace-nowrap border border-ottoman-gold/40 transition">
+          19. yy Yenilikler
+        </a>
+        <a href="#bolum-kultur" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-ottoman-navy hover:text-white text-xs sm:text-sm font-bold text-ottoman-navy whitespace-nowrap border border-ottoman-gold/40 transition">
+          Kültür, Sanat & Mimari
+        </a>
+        <a href="#bolum-bilim-teskilat" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-ottoman-navy hover:text-white text-xs sm:text-sm font-bold text-ottoman-navy whitespace-nowrap border border-ottoman-gold/40 transition">
+          Bilim, Eğitim & Teşkilat
+        </a>
+        <a href="#bolum-kavramlar" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-ottoman-navy hover:text-white text-xs sm:text-sm font-bold text-ottoman-navy whitespace-nowrap border border-ottoman-gold/40 transition">
+          Kavram Kartları
+        </a>
+        <a href="#bolum-sohbet" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-ottoman-navy hover:text-white text-xs sm:text-sm font-bold text-ottoman-navy whitespace-nowrap border border-ottoman-gold/40 transition">
+          <i class="fa-solid fa-comments mr-1"></i> Genel Sohbet
+        </a>
+        <a href="#bolum-sinav" class="px-3.5 py-1.5 rounded-lg bg-ottoman-crimson hover:bg-red-800 text-white text-xs sm:text-sm font-extrabold whitespace-nowrap transition">
+          <i class="fa-solid fa-pen-to-square mr-1"></i> Sınav
+        </a>
+      </div>
+    </nav>
+
+    <!-- YATAY KRONOLOJİK PADİŞAH ZAMAN ÇİZGİSİ (SİTE MODU) -->
+    <section id="bolum-padisahlar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 smartboard-safe">
+      <div class="ottoman-pattern text-white rounded-3xl p-5 sm:p-8 border-2 border-ottoman-gold shadow-2xl space-y-5 smartboard-safe">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-ottoman-gold/30 pb-4">
+          <div class="min-w-0 max-w-3xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ottoman-gold/20 text-ottoman-goldLight text-xs font-extrabold uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-timeline"></i> Yatay Kronolojik Çizgi • Portrelere Tıklayın
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
+              Osmanlı Padişahları Kronolojik Çizgisi (1299 – 1595)
+            </h2>
+            <p class="text-sm sm:text-base text-amber-100/85 mt-1">
+              Yatay çizgi boyunca ilerleyin ve herhangi bir padişahın portresine tıklayarak hayatını, saltanat dönemini, fetih/ıslahatlarını ve Maarif Modeli bağlantılarını pencereden inceleyin.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <label for="sultanTimelineCheckbox" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ottoman-deep border-2 border-ottoman-gold text-ottoman-goldLight text-xs sm:text-sm font-extrabold cursor-pointer select-none hover:bg-ottoman-tile transition" title="Padişah fotoğraflı kronolojik çizgiyi çentik ile açıp kapatın">
+              <input type="checkbox" id="sultanTimelineCheckbox" checked onchange="toggleSultanTimelineEnabled(this.checked)" class="w-4 h-4 accent-amber-400 rounded cursor-pointer">
+              <span>Padişah Fotoğraflı Kronolojik Çizgi (Çentik ile Aç/Kapa)</span>
+            </label>
+            <button type="button" onclick="scrollSultanBar('site', -340)" class="px-3.5 py-2.5 rounded-xl bg-ottoman-deep hover:bg-ottoman-gold hover:text-ottoman-navy text-ottoman-gold border border-ottoman-gold/50 font-bold transition" title="Sola Kaydır">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" onclick="scrollSultanBar('site', 340)" class="px-3.5 py-2.5 rounded-xl bg-ottoman-deep hover:bg-ottoman-gold hover:text-ottoman-navy text-ottoman-gold border border-ottoman-gold/50 font-bold transition" title="Sağa Kaydır">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button type="button" onclick="toggleSultanAutoAdvance()" id="btnSultanAuto" class="px-4 py-2.5 rounded-xl bg-ottoman-gold hover:bg-amber-400 text-ottoman-navy font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition shadow">
+              <i class="fa-solid fa-play" id="sultanAutoIcon"></i>
+              <span id="sultanAutoText">Otomatik İlerle</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sultanTimelineCollapsibleBody" class="space-y-4 smartboard-safe">
+          <!-- İlerleme Çubuğu -->
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-ottoman-goldLight">
+              <span>Kronolojik Çizgi İlerlemesi</span>
+              <span id="sultanLineStatus">1 / 12 • Osman Gazi (1299–1324)</span>
+            </div>
+            <div class="w-full h-2.5 bg-ottoman-deep rounded-full overflow-hidden border border-ottoman-gold/40">
+              <div id="sultanLineFill" class="h-full bg-gradient-to-r from-ottoman-crimson via-ottoman-gold to-amber-300 transition-all duration-500 rounded-full" style="width: 8.33%;"></div>
+            </div>
+          </div>
+
+          <!-- Yatay Kaydırılabilir Padişah Portreleri -->
+          <div id="siteSultanTrack" class="sultan-timeline-track" role="region" aria-label="Padişah Kronolojik Zaman Çizgisi"></div>
+
+          <!-- Detaylı Padişah Açıklaması ve Hayatı Paneli (Çentik ile Aç/Kapa) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-ottoman-tile/60 border border-ottoman-gold/40 rounded-xl px-4 py-2.5">
+            <label for="sultanDetailPanelCheckbox" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-ottoman-goldLight cursor-pointer select-none">
+              <input type="checkbox" id="sultanDetailPanelCheckbox" checked onchange="toggleSultanDetailPanelEnabled(this.checked)" class="w-4 h-4 accent-amber-400 rounded cursor-pointer">
+              <span>Detaylı Padişah Açıklaması ve Hayatı Paneli (Çentik ile Aç/Kapa)</span>
+            </label>
+            <span class="text-[11px] text-amber-100/80">Seçili hükümdarın hayatı, saltanatı ve öne çıkan olayı</span>
+          </div>
+
+          <div id="sultanSummaryBox" class="bg-ottoman-deep/95 border border-ottoman-gold/50 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 smartboard-safe"></div>
+          <div id="sultanDetailPanelClosedNotice" class="hidden bg-ottoman-deep/85 border border-dashed border-ottoman-gold/40 rounded-2xl p-3.5 text-center text-xs sm:text-sm text-amber-100/80">
+            Detaylı Padişah Açıklaması ve Hayatı paneli çentik ile kapatıldı.
+          </div>
+        </div>
+
+        <div id="sultanTimelineClosedNotice" class="hidden bg-ottoman-deep/90 border border-dashed border-ottoman-gold/50 rounded-2xl p-4 text-center text-sm text-amber-100/85">
+          Padişah fotoğraflı kronolojik çizgi ve detaylı açıklamalar şu anda kapalı. Tekrar açmak için yukarıdaki <strong>çentiği</strong> işaretleyin.
+        </div>
+      </div>
+    </section>
+
+    <!-- KRONOLOJİK DÖNEMLER AKIŞI -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 smartboard-safe">
+
+      <!-- BÖLÜM 1: KURULUŞ DÖNEMİ (1299 - 1453) -->
+      <section id="bolum-kurulus" class="parchment-panel rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 smartboard-safe">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ottoman-gold/40 pb-4">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-crimson">1. Kronolojik Dönem • 1299 – 1453</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ottoman-navy mt-1">
+              Kuruluş Yılları: Söğüt’ten Rumeli’ye Uzanan Güç
+            </h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-ottoman-navy text-ottoman-gold text-xs font-extrabold">
+            Maarif: SB.7.3.1
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base text-ottoman-ink leading-relaxed">
+          Osmanlı Beyliği, Anadolu’nun siyasi olarak parçalandığı bir dönemde kurulmasına rağmen coğrafi konumunun sunduğu avantajlar, Bizans sınırındaki gaza ve cihat ruhu, <strong>Ahilik</strong> teşkilatının desteği, <strong>İskân</strong> ve <strong>İstimalet</strong> politikaları sayesinde kısa sürede büyüyerek devletleşti.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 shadow-sm space-y-2 smartboard-safe">
+            <div class="text-xs font-extrabold text-ottoman-crimson">1299 – 1326</div>
+            <h3 class="font-display font-bold text-lg text-ottoman-navy">Kuruluş ve Bursa</h3>
+            <p class="text-sm text-ottoman-muted leading-relaxed">
+              Osman Bey döneminde beylik güçlendi; Orhan Bey döneminde 1326’da Bursa fethedilerek başkent yapıldı. Yaya ve Müsellem adlı ilk düzenli ordu kuruldu.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 shadow-sm space-y-2 smartboard-safe">
+            <div class="text-xs font-extrabold text-ottoman-crimson">1353 – 1389</div>
+            <h3 class="font-display font-bold text-lg text-ottoman-navy">Rumeli’ye Geçiş</h3>
+            <p class="text-sm text-ottoman-muted leading-relaxed">
+              1353 Çimpe Kalesi ile Rumeli’de ilk toprak kazanıldı; 1363 Edirne başkent yapıldı. I. Murad döneminde Sırpsındığı ve I. Kosova zaferleri kazanıldı.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 shadow-sm space-y-2 smartboard-safe">
+            <div class="text-xs font-extrabold text-ottoman-crimson">1402 – 1451</div>
+            <h3 class="font-display font-bold text-lg text-ottoman-navy">Fetret ve Toparlanma</h3>
+            <p class="text-sm text-ottoman-muted leading-relaxed">
+              1402 Ankara Savaşı sonrası yaşanan Fetret Devri’ni Çelebi I. Mehmed sonlandırdı; II. Murad döneminde Varna ve II. Kosova ile Balkanlardaki Türk hakimiyeti pekişti.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 2: FATİH SULTAN MEHMET, 1453 FETİH VE YÜKSELME DÖNEMİ -->
+      <section id="bolum-fetih-yukselme" class="parchment-panel rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 smartboard-safe">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ottoman-gold/40 pb-4">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-crimson">2. Kronolojik Dönem • 1453 – 1579</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ottoman-navy mt-1">
+              1453 İstanbul’un Fethi ve Yükselme (Cihan Devleti) Dönemi
+            </h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-ottoman-crimson text-white text-xs font-extrabold">
+            Çağ Dönümü • 1453
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 space-y-3 smartboard-safe">
+            <h3 class="font-display font-bold text-xl text-ottoman-navy">
+              <i class="fa-solid fa-fort-awesome text-ottoman-crimson mr-1.5"></i> İstanbul’un Fethinin Önemi
+            </h3>
+            <ul class="space-y-2 text-sm text-ottoman-ink">
+              <li>• <strong>Orta Çağ kapandı, Yeni Çağ başladı:</strong> 29 Mayıs 1453’te Doğu Roma (Bizans) İmparatorluğu sona erdi.</li>
+              <li>• <strong>Jeopolitik ve ticari üstünlük:</strong> Karadeniz ve Akdeniz ticaret yolları ile boğazların kontrolü Osmanlı’ya geçti.</li>
+              <li>• <strong>Cihan devleti kimliği:</strong> Osmanlı Devleti, Anadolu ile Rumeli arasında tam bütünlüğü sağlayarak imparatorluğa dönüştü.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 space-y-3 smartboard-safe">
+            <h3 class="font-display font-bold text-xl text-ottoman-navy">
+              <i class="fa-solid fa-compass-drafting text-ottoman-tile mr-1.5"></i> Yükselme Dönemi Kronolojisi
+            </h3>
+            <ul class="space-y-2 text-sm text-ottoman-ink">
+              <li>• <strong>1514–1517 Yavuz Dönemi:</strong> Çaldıran, Mercidabık ve Ridaniye zaferleriyle Mısır ve Hicaz alındı; <strong>Halifelik</strong> Osmanlı’ya geçti.</li>
+              <li>• <strong>1521–1529 Kanuni Dönemi:</strong> Belgrad ve 1526 Mohaç Meydan Savaşı ile Orta Avrupa’da güçlü hakimiyet kuruldu.</li>
+              <li>• <strong>1538 Preveze Deniz Zaferi:</strong> Barbaros Hayrettin Paşa komutasındaki donanma Akdeniz’de üstünlüğü sağladı.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 3: 17.–19. YÜZYIL DEĞİŞİM, ISLAHAT VE YENİLİKLER (TAŞMA KORUMALI TABLO) -->
+      <section id="bolum-islahat" class="parchment-panel rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 smartboard-safe">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ottoman-gold/40 pb-4">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-crimson">3. Kronolojik Dönem • 1699 – 1908</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ottoman-navy mt-1">
+              Değişen Dünya Dengeleri, Islahatlar ve Demokratikleşme
+            </h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-ottoman-navy text-ottoman-gold text-xs font-extrabold">
+            Modernleşme Süreci
+          </span>
+        </div>
+
+        <div class="table-safe-wrap bg-white border border-ottoman-gold/40 shadow-sm">
+          <table class="fixed-table text-sm">
+            <thead>
+              <tr class="bg-ottoman-navy text-ottoman-goldLight text-left">
+                <th class="p-3.5 font-extrabold" style="width: 18%;">Tarih / Süreç</th>
+                <th class="p-3.5 font-extrabold" style="width: 32%;">Gelişme / Ferman</th>
+                <th class="p-3.5 font-extrabold" style="width: 50%;">Temel Özelliği ve Önemi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-amber-200/70 text-ottoman-ink">
+              <tr>
+                <td class="p-3.5 font-extrabold text-ottoman-crimson">1699</td>
+                <td class="p-3.5 font-bold">Karlofça Antlaşması</td>
+                <td class="p-3.5">Osmanlı Devleti’nin Batı’da ilk kez büyük çaplı toprak kaybettiği ve savunma dönemine geçtiği antlaşmadır.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-extrabold text-ottoman-crimson">1718–1730</td>
+                <td class="p-3.5 font-bold">Lale Devri</td>
+                <td class="p-3.5">Avrupa’ya geçici elçilikler açıldı, ilk Türk matbaası kuruldu, çiçek aşısı ve kültürel yenilikler öne çıktı.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-extrabold text-ottoman-crimson">1839</td>
+                <td class="p-3.5 font-bold">Tanzimat Fermanı</td>
+                <td class="p-3.5">Kanun üstünlüğü, can-mal-namus güvenliği, vergide adalet ve askerlikte düzen ilkeleri ilan edildi.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-extrabold text-ottoman-crimson">1856</td>
+                <td class="p-3.5 font-bold">Islahat Fermanı</td>
+                <td class="p-3.5">Gayrimüslim vatandaşlara din, mezhep, okul, memuriyet ve vergi konularında yeni haklar tanındı.</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-extrabold text-ottoman-crimson">1876 & 1908</td>
+                <td class="p-3.5 font-bold">I. ve II. Meşrutiyet</td>
+                <td class="p-3.5">Kanun-i Esasi ile ilk anayasal düzene ve Mebusan Meclisi’ne geçildi; II. Meşrutiyet ile çok partili siyasi hayata adım atıldı.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 4: OSMANLI KÜLTÜR, SANAT VE MİMARİ MİRASI (MODÜL 1 - TAMAMLANDI) -->
+      <section id="bolum-kultur" class="parchment-panel rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 smartboard-safe">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ottoman-gold/40 pb-4">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-crimson">Ortak Mirasımız • Modül 1 (Tamamlandı ✓)</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ottoman-navy mt-1">
+              Osmanlı Kültür, Sanat ve Mimari Mirası
+            </h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-800 text-white text-xs font-extrabold">
+            <i class="fa-solid fa-check mr-1"></i> Tamamlandı ✓
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 space-y-2.5 smartboard-safe">
+            <h3 class="font-display font-bold text-xl text-ottoman-navy">
+              <i class="fa-solid fa-archway text-ottoman-crimson mr-1.5"></i> Mimari ve Külliye Kültürü
+            </h3>
+            <p class="text-sm text-ottoman-ink leading-relaxed">
+              Başmimar <strong>Mimar Sinan</strong>; İstanbul’da <strong>Süleymaniye</strong>, Edirne’de ise ustalık eseri <strong>Selimiye Camii</strong> ile dünya mimarlık tarihine damga vurdu. Külliyeler; cami, medrese, şifahane, imaret ve kütüphaneyi bir araya getirerek şehirlerin sosyal kalbini oluşturdu.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 space-y-2.5 smartboard-safe">
+            <h3 class="font-display font-bold text-xl text-ottoman-navy">
+              <i class="fa-solid fa-palette text-ottoman-tile mr-1.5"></i> Geleneksel Türk Sanatları ve Vakıf
+            </h3>
+            <p class="text-sm text-ottoman-ink leading-relaxed">
+              <strong>Hat</strong> (güzel yazı), <strong>Tezhip</strong> (altın varak süsleme), <strong>Ebru</strong> (su üzerinde kâğıt boyama) ve <strong>Çini</strong> (İznik ve Kütahya seramikleri) ince estetik anlayışını yansıtır. <strong>Vakıflar</strong> ise eğitim, sağlık ve yardımlaşmayı devlet bütçesine ek yük getirmeden sürdürdü.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 5: OSMANLI BİLİM, EĞİTİM VE DEVLET TEŞKİLATI (MODÜL 2 - TAMAMLANDI) -->
+      <section id="bolum-bilim-teskilat" class="parchment-panel rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 smartboard-safe">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ottoman-gold/40 pb-4">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-crimson">Ortak Mirasımız • Modül 2 (Tamamlandı ✓)</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ottoman-navy mt-1">
+              Osmanlı Bilim, Eğitim ve Devlet Teşkilatı
+            </h2>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-800 text-white text-xs font-extrabold">
+            <i class="fa-solid fa-check mr-1"></i> Tamamlandı ✓
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 space-y-2 smartboard-safe">
+            <h3 class="font-display font-bold text-lg text-ottoman-navy">Eğitim Kurumları</h3>
+            <p class="text-sm text-ottoman-ink leading-relaxed">
+              <strong>Medreseler</strong> ve özellikle Fatih’in kurduğu <strong>Sahn-ı Seman</strong> yükseköğretim merkeziydi; saray içindeki <strong>Enderun Mektebi</strong> ise yetenekli öğrencileri devlet adamı ve komutan olarak yetiştirirdi.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 space-y-2 smartboard-safe">
+            <h3 class="font-display font-bold text-lg text-ottoman-navy">Bilginler ve Bilim</h3>
+            <p class="text-sm text-ottoman-ink leading-relaxed">
+              Matematik ve astronomide <strong>Ali Kuşçu</strong>, denizcilik ve haritacılıkta <strong>Piri Reis</strong> (Kitab-ı Bahriye ve dünya haritası), gözlemevi çalışmalarında ise <strong>Takiyüddin</strong> öne çıkan bilim insanlarıdır.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 space-y-2 smartboard-safe">
+            <h3 class="font-display font-bold text-lg text-ottoman-navy">Divan ve Tımar Sistemi</h3>
+            <p class="text-sm text-ottoman-ink leading-relaxed">
+              <strong>Divan-ı Hümayun</strong> devlet işlerinin görüşüldüğü yüksek kuruldu. <strong>Tımar Sistemi</strong> ile vergi gelirleri karşılığında dirlik sahiplerine atlı asker yetiştirme görevi verilerek üretim ve ordu gücü desteklendi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 6: ETKİLEŞİMLİ MAARİF KAVRAM KARTLARI -->
+      <section id="bolum-kavramlar" class="parchment-panel rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 smartboard-safe">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ottoman-gold/40 pb-4">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-crimson">Etkileşimli Tekrar</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ottoman-navy mt-1">
+              7. Sınıf Maarif Modeli Kavram Kartları
+            </h2>
+            <p class="text-sm text-ottoman-muted mt-1">Açıklamasını görmek için kartların üzerine tıklayın veya dokunun.</p>
+          </div>
+        </div>
+
+        <div id="flashcardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </section>
+
+      <!-- BÖLÜM 7: GENEL SOHBET -->
+      <section id="bolum-sohbet" class="ottoman-pattern text-white rounded-3xl p-6 sm:p-8 border-2 border-ottoman-gold shadow-2xl space-y-6 smartboard-safe">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ottoman-gold/30 pb-4">
+          <div class="min-w-0">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ottoman-gold/20 text-ottoman-goldLight text-xs font-extrabold uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-comments"></i> Sınıf & Ziyaretçi Sohbeti
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+              Genel Sohbet Odası
+            </h2>
+            <p class="text-sm text-amber-100/85 mt-1">
+              Takma ad veya isminle sohbete katıl, Osmanlı kronolojisi ve ders notları üzerine fikir paylaş.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="chatSyncBadge" class="px-3 py-1.5 rounded-full bg-ottoman-deep border border-ottoman-gold/50 text-ottoman-goldLight text-xs font-bold">
+              <i class="fa-solid fa-hard-drive mr-1"></i> Yerel Kayıt (Tarayıcı)
+            </span>
+            <span id="chatMessageCountBadge" class="px-3 py-1.5 rounded-full bg-ottoman-tile border border-ottoman-gold/40 text-white text-xs font-extrabold">
+              0 Mesaj
+            </span>
+          </div>
+        </div>
+
+        <!-- Kullanıcı Adı, Arama ve Temizleme Kontrolleri -->
+        <div class="grid md:grid-cols-12 gap-3 bg-ottoman-deep/90 p-4 rounded-2xl border border-ottoman-gold/40">
+          <div class="md:col-span-4 space-y-1">
+            <label for="chatNicknameInput" class="block text-xs font-extrabold uppercase tracking-wider text-ottoman-goldLight">
+              Görünür Ad / Takma Ad
+            </label>
+            <input type="text" id="chatNicknameInput" maxlength="28" oninput="saveChatNickname(this.value)" placeholder="Örn: Fatih'in Talebesi veya İsim" class="w-full px-3.5 py-2 rounded-xl bg-ottoman-navy text-white placeholder-amber-100/45 border border-ottoman-gold/50 text-sm focus:outline-none focus:border-ottoman-gold">
+          </div>
+
+          <div class="md:col-span-5 space-y-1">
+            <label for="chatSearchInput" class="block text-xs font-extrabold uppercase tracking-wider text-ottoman-goldLight">
+              Mesajlarda Ara
+            </label>
+            <div class="relative">
+              <input type="text" id="chatSearchInput" oninput="renderGeneralChat()" placeholder="Kişi veya konu ara..." class="w-full px-3.5 py-2 rounded-xl bg-ottoman-navy text-white placeholder-amber-100/45 border border-ottoman-gold/50 text-sm focus:outline-none focus:border-ottoman-gold">
+            </div>
+          </div>
+
+          <div class="md:col-span-3 flex items-end">
+            <button type="button" onclick="clearGeneralChat()" class="w-full px-4 py-2 rounded-xl bg-ottoman-crimson hover:bg-red-800 text-white border border-ottoman-gold/40 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-trash-can"></i> Sohbeti Temizle
+            </button>
+          </div>
+        </div>
+
+        <!-- Mesaj Listesi -->
+        <div id="generalChatMessages" class="bg-ottoman-cream text-ottoman-ink rounded-2xl border-2 border-ottoman-gold/60 p-4 sm:p-5 h-80 overflow-y-auto space-y-3 smartboard-safe" role="log" aria-live="polite" aria-label="Genel Sohbet Mesajları">
+        </div>
+
+        <!-- Mesaj Gönderme Formu -->
+        <form id="generalChatForm" onsubmit="submitGeneralChatMessage(event)" class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="chatMessageInput" maxlength="400" required placeholder="Bir mesaj yazın... (Örn: 1453 İstanbul'un fethi hakkında ne düşünüyorsunuz?)" class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-ottoman-deep text-white placeholder-amber-100/50 border-2 border-ottoman-gold/60 text-sm sm:text-base focus:outline-none focus:border-ottoman-gold">
+          <button type="submit" class="px-6 py-3 rounded-xl bg-ottoman-gold hover:bg-amber-400 text-ottoman-navy font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 shrink-0">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Gönder</span>
+          </button>
+        </form>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-amber-100/75">
+          <span>
+            <i class="fa-solid fa-circle-info text-ottoman-gold mr-1"></i>
+            Mesajlar tarayıcınızda saklanır; sayfa başına <code class="text-ottoman-goldLight">window.OSMANLI_CHAT_FIREBASE_CONFIG</code> tanımlanırsa Firebase ile gerçek zamanlı eşleşir.
+          </span>
+          <span class="font-bold text-ottoman-gold">Yapımcı: Umut Ege</span>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 8: 10 SORULUK (100 PUAN) 7. SINIF MAARİF MODELİ SINAVI -->
+      <section id="bolum-sinav" class="parchment-panel rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 smartboard-safe">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ottoman-gold/40 pb-4">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-crimson">Sınıf İçi Değerlendirme • 10 Soru (100 Puan)</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ottoman-navy mt-1">
+              7. Sınıf Maarif Modeli Bilgi Yarışması
+            </h2>
+            <p class="text-sm text-ottoman-muted mt-1">
+              Her soru 10 puandır. Cevabınızı seçtikten sonra anında dönüt ve açıklama alırsınız.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div id="quizScoreBadge" class="px-4 py-2 rounded-2xl bg-ottoman-navy text-ottoman-gold font-display font-extrabold text-base sm:text-lg border border-ottoman-gold">
+              Puan: 0 / 100
+            </div>
+            <button type="button" onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-ottoman-tile hover:bg-ottoman-navy text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate-right"></i> Sıfırla
+            </button>
+          </div>
+        </div>
+
+        <div id="quizContainer" class="space-y-5"></div>
+
+        <div id="quizSummaryBanner" class="hidden rounded-2xl bg-ottoman-navy text-white p-6 border-2 border-ottoman-gold text-center space-y-2">
+          <div id="quizFinalTitle" class="font-display text-2xl font-extrabold text-ottoman-gold"></div>
+          <p id="quizFinalMessage" class="text-sm sm:text-base text-amber-100"></p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Alt Bilgi -->
+    <footer class="bg-ottoman-deep text-amber-100/85 border-t-2 border-ottoman-gold py-8 px-4 text-center smartboard-safe">
+      <div class="max-w-5xl mx-auto space-y-1.5">
+        <p class="font-display font-bold text-base sm:text-lg text-ottoman-gold">
+          Osmanlı Kronolojik Tarihi • 7. Sınıf Sosyal Bilgiler (2026–2027 Maarif Modeli)
+        </p>
+        <p class="text-xs sm:text-sm">
+          Yapımcı: <strong class="text-white">Umut Ege</strong> • Akıllı Tahta & Dijital Sınıf Sunumu
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 2. AKILLI TAHTA SLAYT MODU                                            -->
+  <!-- ===================================================================== -->
+  <section id="slideModeView" class="hidden select-none smartboard-safe" aria-label="Akıllı Tahta Slayt Modu">
+
+    <!-- Slayt Üst Araç Çubuğu -->
+    <div class="bg-ottoman-deep border-b border-ottoman-gold/50 px-3 sm:px-6 py-2.5 pr-36 sm:pr-44 flex flex-wrap items-center justify-between gap-2 shrink-0 smartboard-safe">
+      <!-- Lazer, Kalem ve Renk Seçimi -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" id="btnSlideLaser" onclick="toggleSlideLaser()" class="px-3 py-1.5 rounded-xl bg-ottoman-navy hover:bg-ottoman-tile text-white border border-ottoman-gold/40 text-xs font-extrabold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-circle-dot text-red-500"></i>
+          <span>Lazer</span>
+        </button>
+        <button type="button" id="btnSlidePen" onclick="toggleSlidePen()" class="px-3 py-1.5 rounded-xl bg-ottoman-navy hover:bg-ottoman-tile text-white border border-ottoman-gold/40 text-xs font-extrabold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-pen text-ottoman-gold"></i>
+          <span>Kalem</span>
+        </button>
+
+        <div class="flex items-center gap-1 bg-ottoman-navy px-2 py-1 rounded-xl border border-ottoman-gold/30">
+          <button type="button" onclick="choosePenColor('#EF4444', this)" class="pen-swatch w-4 h-4 rounded-full bg-red-500 ring-2 ring-white" title="Kırmızı Kalem"></button>
+          <button type="button" onclick="choosePenColor('#FACC15', this)" class="pen-swatch w-4 h-4 rounded-full bg-yellow-400 opacity-75 hover:opacity-100" title="Altın Sarısı Kalem"></button>
+          <button type="button" onclick="choosePenColor('#38BDF8', this)" class="pen-swatch w-4 h-4 rounded-full bg-sky-400 opacity-75 hover:opacity-100" title="Mavi Kalem"></button>
+        </div>
+
+        <button type="button" onclick="clearSlideCanvas()" class="px-3 py-1.5 rounded-xl bg-ottoman-navy hover:bg-ottoman-crimson text-amber-100 border border-ottoman-gold/40 text-xs font-extrabold flex items-center gap-1 transition" title="Çizimleri Temizle">
+          <i class="fa-solid fa-eraser"></i>
+          <span class="hidden sm:inline">Temizle</span>
+        </button>
+      </div>
+
+      <!-- Slayt Seçici, Yazı Boyutu, Sınava Git & Tam Ekran -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <select id="slideJumpSelect" onchange="goToSlideIndex(Number(this.value))" class="max-w-[12rem] sm:max-w-xs px-2.5 py-1.5 rounded-xl bg-ottoman-navy text-ottoman-goldLight border border-ottoman-gold/50 text-xs font-bold focus:outline-none">
+        </select>
+
+        <div class="flex items-center bg-ottoman-navy p-0.5 rounded-xl border border-ottoman-gold/40 gap-0.5">
+          <button type="button" onclick="adjustZoom(-0.1)" class="px-2 py-1 rounded-lg text-xs font-extrabold text-white hover:bg-ottoman-tile" title="Yazıyı Küçült">A-</button>
+          <button type="button" onclick="resetZoom()" id="slideZoomDisplay" class="px-2 py-1 rounded-lg text-xs font-bold text-ottoman-goldLight hover:bg-ottoman-tile" title="Varsayılan Boyut">%100</button>
+          <button type="button" onclick="adjustZoom(0.1)" class="px-2 py-1 rounded-lg text-xs font-extrabold text-white hover:bg-ottoman-tile" title="Yazıyı Büyüt">A+</button>
+        </div>
+
+        <button type="button" onclick="goToQuizSection()" class="px-3 py-1.5 rounded-xl bg-ottoman-crimson hover:bg-red-800 text-white text-xs font-extrabold flex items-center gap-1 transition">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Sınava Git</span>
+        </button>
+
+        <button type="button" onclick="goToGeneralChatSection()" class="px-3 py-1.5 rounded-xl bg-ottoman-tile hover:bg-ottoman-gold hover:text-ottoman-navy text-ottoman-goldLight border border-ottoman-gold/50 text-xs font-extrabold flex items-center gap-1 transition">
+          <i class="fa-solid fa-comments"></i>
+          <span>Genel Sohbet</span>
+        </button>
+
+        <button type="button" onclick="toggleScreenFullscreen()" class="px-3 py-1.5 rounded-xl bg-ottoman-gold hover:bg-amber-400 text-ottoman-navy text-xs font-extrabold flex items-center gap-1 transition">
+          <i class="fa-solid fa-expand"></i>
+          <span class="hidden sm:inline">Tam Ekran</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slayt Sahne Alanı + Çizim Canvas + Yatay Padişah Çizgisi -->
+    <div id="slideStageArea" class="p-3 sm:p-5 flex flex-col items-center gap-4 smartboard-safe">
+      <canvas id="drawingCanvas"></canvas>
+
+      <!-- Aktif Slayt Kartı -->
+      <div id="activeSlideCard" class="relative z-10 w-full max-w-6xl bg-ottoman-cream text-ottoman-ink rounded-3xl border-4 border-ottoman-gold shadow-2xl p-5 sm:p-8 smartboard-safe">
+      </div>
+
+      <!-- Slayt Altında Yatay Kronolojik Padişah Çizgisi -->
+      <div class="relative z-10 w-full max-w-6xl bg-ottoman-deep/95 border-2 border-ottoman-gold/60 rounded-2xl p-3.5 sm:p-4 shadow-xl smartboard-safe">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-ottoman-gold">
+            <i class="fa-solid fa-crown mr-1"></i> Yatay Kronolojik Padişah Çizgisi (Portreye Tıklayarak Detay Açın)
+          </span>
+          <div class="flex flex-wrap items-center gap-3">
+            <label for="slideSultanCheckbox" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-ottoman-goldLight cursor-pointer select-none">
+              <input type="checkbox" id="slideSultanCheckbox" checked onchange="toggleSultanTimelineEnabled(this.checked)" class="w-4 h-4 accent-amber-400 rounded cursor-pointer">
+              <span>Çizgi Aç/Kapa</span>
+            </label>
+            <label for="slideDetailPanelCheckbox" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-ottoman-goldLight cursor-pointer select-none">
+              <input type="checkbox" id="slideDetailPanelCheckbox" checked onchange="toggleSultanDetailPanelEnabled(this.checked)" class="w-4 h-4 accent-amber-400 rounded cursor-pointer">
+              <span>Detay Aç/Kapa</span>
+            </label>
+            <span class="text-xs font-bold text-amber-100/80">12 Padişah • 1299–1595</span>
+          </div>
+        </div>
+        <div id="slideSultanTrack" class="sultan-timeline-track py-2"></div>
+        <div id="slideSultanDetailPreview" class="mt-2 bg-ottoman-navy/90 border border-ottoman-gold/40 rounded-xl p-3 text-xs text-amber-100 flex flex-wrap items-center justify-between gap-2"></div>
+        <div id="slideSultanClosedNotice" class="hidden py-2 text-center text-xs text-amber-100/80">
+          Padişah çizgisi çentik ile kapatıldı.
+        </div>
+      </div>
+    </div>
+
+    <!-- Slayt Alt Navigasyon Çubuğu -->
+    <div class="bg-ottoman-deep border-t border-ottoman-gold/50 px-4 sm:px-8 py-2.5 flex items-center justify-between gap-3 shrink-0 smartboard-safe">
+      <button type="button" id="btnPrevSlide" onclick="prevSlide()" class="px-4 py-2 rounded-xl bg-ottoman-tile hover:bg-ottoman-gold hover:text-ottoman-navy text-white font-extrabold text-xs sm:text-sm flex items-center gap-2 transition">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Önceki Slayt</span>
+      </button>
+
+      <div class="flex flex-col items-center">
+        <span id="slideCounterLabel" class="font-display font-extrabold text-xs sm:text-sm text-ottoman-gold">1 / 7</span>
+        <div id="slideIndicatorDots" class="flex items-center gap-1.5 mt-1"></div>
+      </div>
+
+      <button type="button" id="btnNextSlide" onclick="nextSlide()" class="px-4 py-2 rounded-xl bg-ottoman-gold hover:bg-amber-400 text-ottoman-navy font-extrabold text-xs sm:text-sm flex items-center gap-2 transition">
+        <span>Sonraki Slayt</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- PADİŞAH DETAY PENCERESİ (MODAL) -->
+  <div id="sultanDetailModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center overflow-y-auto" onclick="closeSultanModalOnBackdrop(event)">
+    <div class="w-full max-w-3xl bg-ottoman-cream text-ottoman-ink rounded-3xl border-4 border-ottoman-gold shadow-2xl overflow-hidden my-auto smartboard-safe" onclick="event.stopPropagation()">
+      <div class="ottoman-pattern text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-4 border-b-2 border-ottoman-gold">
+        <div class="flex items-center gap-4 min-w-0">
+          <div id="modalSultanAvatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-ottoman-deep border-2 border-ottoman-gold flex items-center justify-center text-ottoman-gold text-2xl sm:text-3xl font-display font-extrabold shrink-0 shadow-lg overflow-hidden">
+          </div>
+          <div class="min-w-0">
+            <span id="modalSultanMeta" class="inline-block px-2.5 py-0.5 rounded-full bg-ottoman-gold/20 text-ottoman-goldLight text-[11px] font-extrabold uppercase tracking-wider mb-1"></span>
+            <h3 id="modalSultanTitle" class="font-display text-xl sm:text-3xl font-extrabold text-white truncate"></h3>
+            <p id="modalSultanSubtitle" class="text-xs sm:text-sm font-bold text-ottoman-gold"></p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSultanModal()" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-ottoman-crimson text-white flex items-center justify-center transition shrink-0" title="Kapat (ESC)">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div id="modalSultanContent" class="p-5 sm:p-7 space-y-4 max-h-[70vh] overflow-y-auto smartboard-safe"></div>
+
+      <div class="bg-ottoman-parchment px-5 sm:px-6 py-3.5 border-t border-ottoman-gold/40 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="stepSultanDetail(-1)" class="px-3.5 py-2 rounded-xl bg-ottoman-navy hover:bg-ottoman-tile text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-chevron-left"></i> Önceki Padişah
+          </button>
+          <button type="button" onclick="stepSultanDetail(1)" class="px-3.5 py-2 rounded-xl bg-ottoman-navy hover:bg-ottoman-tile text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            Sonraki Padişah <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        <button type="button" onclick="closeSultanModal()" class="px-4 py-2 rounded-xl bg-ottoman-gold hover:bg-amber-400 text-ottoman-navy font-extrabold text-xs sm:text-sm transition">
+          Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EKRAN YAKINLAŞTIRMA (A- / %100 / A+) & TAM EKRAN
+    // =========================================================================
+    let currentZoom = 1.0;
+
+    function applyZoomLevel() {
+      document.documentElement.style.setProperty('--font-scale', currentZoom.toFixed(2));
+      const label = '%' + Math.round(currentZoom * 100);
+      const hEl = document.getElementById('headerZoomDisplay');
+      const sEl = document.getElementById('slideZoomDisplay');
+      if (hEl) hEl.textContent = label;
+      if (sEl) sEl.textContent = label;
+      resizeSlideCanvas();
+    }
+
+    function adjustZoom(delta) {
+      currentZoom = Math.min(1.4, Math.max(0.8, +(currentZoom + delta).toFixed(2)));
+      applyZoomLevel();
+    }
+
+    function resetZoom() {
+      currentZoom = 1.0;
+      applyZoomLevel();
+    }
+
+    function toggleScreenFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (err) {
+        console.error('Tam ekran geçişi sırasında hata:', err);
+      }
+    }
+
+    // =========================================================================
+    // 2. GÖRÜNÜM MODU GEÇİŞİ (ZAMAN TÜNELİ / SLAYT MODU)
+    // =========================================================================
+    let activeMode = 'site';
+
+    function switchMode(mode) {
+      activeMode = mode === 'slide' ? 'slide' : 'site';
+      const siteView = document.getElementById('siteModeView');
+      const slideView = document.getElementById('slideModeView');
+      const btnSite = document.getElementById('btnSiteMode');
+      const btnSlide = document.getElementById('btnSlideMode');
+
+      if (activeMode === 'slide') {
+        siteView.classList.add('hidden');
+        slideView.classList.remove('hidden');
+        btnSlide.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-ottoman-gold text-ottoman-navy transition flex items-center gap-1.5';
+        btnSite.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-ottoman-goldLight hover:bg-ottoman-tile transition flex items-center gap-1.5';
+        renderCurrentSlide();
+        renderSultanTimelines();
+        setTimeout(resizeSlideCanvas, 60);
+      } else {
+        slideView.classList.add('hidden');
+        siteView.classList.remove('hidden');
+        btnSite.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-ottoman-gold text-ottoman-navy transition flex items-center gap-1.5';
+        btnSlide.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold text-ottoman-goldLight hover:bg-ottoman-tile transition flex items-center gap-1.5';
+        disableSlideTools();
+      }
+    }
+
+    function goToQuizSection() {
+      switchMode('site');
+      const target = document.getElementById('bolum-sinav');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function goToGeneralChatSection() {
+      switchMode('site');
+      const target = document.getElementById('bolum-sohbet');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // 3. YATAY KRONOLOJİK PADİŞAH ZAMAN ÇİZGİSİ & DETAY PENCERESİ (12 PADİŞAH)
+    // =========================================================================
+    const sultansList = [
+      {
+        order: '1. Padişah',
+        name: 'Osman Gazi',
+        initials: 'OG',
+        reign: '1299 – 1324',
+        title: 'Kurucu Sultan',
+        place: 'Söğüt • Osmanlı Beyliği',
+        highlight: '1299 Beylik & Ahilik Birliği',
+        portraitUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/I_Osman.jpg/960px-I_Osman.jpg?utm_source=tr.wikipedia.org&utm_campaign=index&utm_content=thumbnail',
+        life: 'Ertuğrul Gazi’nin oğlu olarak Söğüt ve Domaniç çevresinde beyliğin başına geçti. Adaletli yönetimi, alperenlerin ve Ahilerin desteğiyle uç beyliğini kalıcı bir devlet temeline kavuşturdu.',
+        events: [
+          '1299 civarı beyliğin güçlenmesi ve bağımsız devlet yapısının şekillenmesi',
+          '1302 Koyunhisar (Bafeus) Savaşı ile Bizans’a karşı ilk kayda değer zafer',
+          'Şeyh Edebali ve Ahi teşkilatıyla kurulan güçlü toplumsal dayanışma'
+        ],
+        reforms: [
+          'İlk vergi düzenlemeleri ve kadı atamaları ile adalet mekanizmasının kurulması',
+          'Sınır boylarında gaza ve cihat ruhuyla yeni yerleşimlerin desteklenmesi'
+        ],
+        maarif: '7. Sınıf Maarif Modeli’nde beylikten devlete geçişte adalet, güven ve toplumsal dayanışmanın rolünü gösterir.'
+      },
+      {
+        order: '2. Padişah',
+        name: 'Orhan Gazi',
+        initials: 'OH',
+        reign: '1324 – 1362',
+        title: 'Devlet Teşkilatının Kurucusu',
+        place: 'Bursa • İznik • Çimpe',
+        highlight: '1326 Bursa & 1353 Çimpe',
+        portraitUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d7/Orhan_Gazi.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',
+        life: 'Babasından devraldığı beyliği düzenli kurumlara ve Rumeli topraklarına kavuşturdu. Bursa’yı başkent yaparak devlet teşkilatını ve ilk düzenli askeri birlikleri oluşturdu.',
+        events: [
+          '1326 Bursa’nın fethi ve başkent yapılması',
+          '1329 Maltepe (Palekanon) Savaşı ile Kocaeli yarımadasının hakimiyeti',
+          '1353 Çimpe Kalesi’nin alınmasıyla Rumeli’ye ilk geçiş'
+        ],
+        reforms: [
+          'Yaya ve Müsellem adlı ilk düzenli ordunun kurulması',
+          'İlk divan teşkilatı, ilk Osmanlı akçesi ve İznik’te ilk medresenin açılması'
+        ],
+        maarif: 'Kurumsallaşma, eğitim ve Rumeli’de kalıcı yerleşim (iskân) adımlarının temelini temsil eder.'
+      },
+      {
+        order: '3. Padişah',
+        name: 'I. Murad',
+        initials: 'M1',
+        reign: '1362 – 1389',
+        title: 'Rumeli Fatih’i',
+        place: 'Edirne • Balkanlar',
+        highlight: '1363 Edirne & I. Kosova',
+        portraitUrl: 'https://upload.wikimedia.org/wikipedia/commons/b/b1/Paolo_Veronese_%28Nachfolger%29_-_Bildnis_des_Sultans_Murad_I._%281359-1389%29_-_2245_-_Bavarian_State_Painting_Collections.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled',
+        life: 'Başkenti Edirne’ye taşıyarak Balkanlarda kalıcı ilerleyiş başlattı. Anadolu’da diplomasi ve evlilik yoluyla toprak kazanırken Balkanlarda haçlı ittifaklarına karşı büyük zaferler kazandı.',
+        events: [
+          '1363 Edirne’nin alınması ve yeni başkent ilan edilmesi',
+          '1364 Sırpsındığı ve 1389 I. Kosova Meydan Savaşı zaferleri',
+          'Germiyan ve Hamitoğulları’ndan çeyiz ve satın alma yoluyla toprak kazanımı'
+        ],
+        reforms: [
+          'Yeniçeri Ocağı’nın ve Kapıkulu teşkilatının temellerinin atılması',
+          'Beylerbeyliği idari yapısının oluşturulması ve Tımar sisteminin yaygınlaştırılması'
+        ],
+        maarif: 'İstimalet (hoşgörü ve adalet) politikasıyla Balkan halklarının güveninin kazanılmasını öne çıkarır.'
+      },
+      {
+        order: '4. Padişah',
+        name: 'I. Bayezid',
+        initials: 'BY',
+        reign: '1389 – 1402',
+        title: 'Yıldırım',
+        place: 'Anadolu Hisarı • Niğbolu',
+        highlight: '1396 Niğbolu Zaferi',
+        portraitUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/The_accession_of_Sultan_Bayezid_I_%28enthroned%29._Ahmed%C3%AE%2C_Iskendername%2C_VBNM%2C_circa_1460.%2C_Cod._Or._XC_%2857%29%2C_y._240b.jpg/960px-The_accession_of_Sultan_Bayezid_I_%28enthroned%29._Ahmed%C3%AE%2C_Iskendername%2C_VBNM%2C_circa_1460.%2C_Cod._Or._XC_%2857%29%2C_y._240b.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail',
+        life: 'Hızlı hareket kabiliyeti nedeniyle “Yıldırım” unvanını aldı. Anadolu Türk siyasi birliğini büyük ölçüde sağladı ve İstanbul’u kuşatarak Anadolu Hisarı’nı yaptırdı.',
+        events: [
+          '1396 Niğbolu Zaferi ile Avrupa Haçlı ordusunun durdurulması',
+          'Anadolu beyliklerinin büyük kısmının Osmanlı yönetimine katılması',
+          '1402 Ankara Savaşı ile Fetret Devri’nin başlaması'
+        ],
+        reforms: [
+          'Boğaz güvenliği için Anadolu Hisarı’nın (Güzelce Hisar) inşa edilmesi',
+          'Darüşşifa ve külliye yapılarıyla şehir merkezlerinin güçlendirilmesi'
+        ],
+        maarif: 'Devlet bütünlüğü ile dış tehditler arasındaki hassas dengeyi gösterir.'
+      },
+      {
+        order: '5. Padişah',
+        name: 'Çelebi I. Mehmed',
+        initials: 'M2',
+        reign: '1413 – 1421',
+        title: 'Devletin İkinci Kurucusu',
+        place: 'Amasya • Edirne • Bursa',
+        highlight: 'Fetret Devri’nin Sonu',
+        portraitUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/32/%C3%87elebi_Mehmet.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',
+        life: '1402 Ankara Savaşı sonrası yaşanan 11 yıllık Fetret Devri’nde kardeş mücadelelerini sonlandırarak devleti yeniden bir araya getirdi; bu nedenle “İkinci Kurucu” olarak anıldı.',
+        events: [
+          '1413’te siyasi birliğin yeniden sağlanması ve Fetret Devri’nin bitişi',
+          'Venedik ile ilk deniz çatışmalarının yaşanması ve sınırların toparlanması',
+          'Şeyh Bedreddin ayaklanmasının bastırılarak iç güvenliğin sağlanması'
+        ],
+        reforms: [
+          'Merkezi otoritenin ve dirlik düzeninin yeniden tesis edilmesi',
+          'Bursa Yeşil Külliye ve Yeşil Cami’nin tamamlanması'
+        ],
+        maarif: 'Kriz dönemlerinden sonra birlik ve beraberlikle yeniden toparlanmanın önemini vurgular.'
+      },
+      {
+        order: '6. Padişah',
+        name: 'II. Murad',
+        initials: 'M3',
+        reign: '1421 – 1451',
+        title: 'Gaziler Sultanı',
+        place: 'Edirne • Varna • Kosova',
+        highlight: '1444 Varna & 1448 II. Kosova',
+        portraitUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d8/Paolo_Veronese_%28Nachfolger%29_-_Sultan_Murad_II._-_2237_-_Bavarian_State_Painting_Collections.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',
+        life: 'Balkanlarda Osmanlı hakimiyetini sağlamlaştıran, ilim ve sanat erbabını koruyan ve oğlu II. Mehmed’i geleceğin Fatih’i olarak yetiştiren hükümdardır.',
+        events: [
+          '1444 Varna Savaşı ile Haçlı ilerleyişinin durdurulması',
+          '1448 II. Kosova Savaşı ile Balkanların kesin Türk yurdu olduğunun pekişmesi',
+          'Edirne’de ilim, edebiyat ve mimari ortamının gelişmesi'
+        ],
+        reforms: [
+          'Edirne Muradiye Külliyesi ve medreselerinin açılması',
+          'Yeniçeri ocağının disiplin ve maaş (ulufe) düzeninin güçlendirilmesi'
+        ],
+        maarif: 'Gelecek nesillerin eğitimi ve Balkanlarda kalıcı güvenliğin sağlanmasını öne çıkarır.'
+      },
+      {
+        order: '7. Padişah',
+        name: 'II. Mehmed (Fatih Sultan Mehmet)',
+        initials: 'FM',
+        reign: '1451 – 1481',
+        title: 'İstanbul’un Fatihi',
+        place: 'İstanbul • Sahn-ı Seman',
+        highlight: '1453 İstanbul’un Fethi',
+        portraitUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Bellini%2C_Gentile_-_Sultan_Mehmet_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',
+        life: 'Henüz 21 yaşında İstanbul’u fethederek Orta Çağ’ı kapatıp Yeni Çağ’ı açtı. Bilime, sanata ve farklı inançlara verdiği değerle Osmanlı’yı cihan devleti seviyesine taşıdı.',
+        events: [
+          '29 Mayıs 1453 İstanbul’un Fethi ve Bizans İmparatorluğu’nun sonu',
+          'Trabzon Rum İmparatorluğu’na son verilmesi ve Karadeniz ticaretinin güçlenmesi',
+          'Kırım’ın Osmanlı himayesine alınması ve Anadolu birliğinin pekişmesi'
+        ],
+        reforms: [
+          'Sahn-ı Seman Medreseleri’nin kurulması ve Ali Kuşçu’nun İstanbul’a davet edilmesi',
+          'Kanunname-i Âl-i Osman ile hukuki ve idari düzenlemelerin yapılması; Topkapı Sarayı’nın inşası'
+        ],
+        maarif: 'Bilim, strateji, hoşgörü ve çağ açan vizyonuyla 7. sınıfın merkez şahsiyetlerinden biridir.'
+      },
+      {
+        order: '8. Padişah',
+        name: 'II. Bayezid',
+        initials: 'B2',
+        reign: '1481 – 1512',
+        title: 'Veli / Adil Sultan',
+        place: 'İstanbul • Kili • Akkerman',
+        highlight: '1492 İspanya Göçmenleri',
+        portraitUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/5c/Levni._Portrait_of_Bayezid_II._1703-30_Topkapi_Saray_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',
+        life: 'İç politikada Cem Sultan meselesi ve dışarıda temkinli diplomasinin öne çıktığı dönemde denizcilik ve insani yardımlaşma faaliyetleriyle dikkat çekti.',
+        events: [
+          'Kili ve Akkerman kalelerinin alınarak Karadeniz kuzeyinin güçlendirilmesi',
+          '1492’de İspanya’dan çıkarılan Musevilerin Osmanlı topraklarına kabul edilmesi',
+          'Kemal Reis ve deniz kuvvetlerinin Akdeniz’de güçlenmesi'
+        ],
+        reforms: [
+          'Edirne ve İstanbul’da darüşşifa ve külliye vakıflarının genişletilmesi',
+          'Donanma tersane ve gemi inşa çalışmalarının desteklenmesi'
+        ],
+        maarif: 'Osmanlı’nın sığınma ve insani yardım geleneğini somut örneklerle gösterir.'
+      },
+      {
+        order: '9. Padişah',
+        name: 'I. Selim (Yavuz Sultan Selim)',
+        initials: 'S1',
+        reign: '1512 – 1520',
+        title: 'Hadimü’l-Haremeyn',
+        place: 'Mısır • Hicaz • Çaldıran',
+        highlight: '1517 Mısır & Halifelik',
+        portraitUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/db/Selim_I.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',
+        life: 'Sekiz yıllık kısa saltanatında yönünü Doğu ve İslam dünyasına çevirdi. Anadolu’da birliği sağladıktan sonra Memlük Devleti’ne son vererek Hicaz ve Mısır’ı Osmanlı topraklarına kattı.',
+        events: [
+          '1514 Çaldıran ve 1515 Turnadağ zaferleriyle Doğu ve Güneydoğu Anadolu’nun birleşmesi',
+          '1516 Mercidabık ve 1517 Ridaniye savaşlarıyla Mısır, Suriye ve Filistin’in alınması',
+          '1517’de Halifeliğin Osmanlı’ya geçmesi ve Kutsal Emanetlerin İstanbul’a getirilmesi'
+        ],
+        reforms: [
+          'Osmanlı hazinesinin altın rezervlerinin büyük ölçüde artması',
+          'Baharat Yolu’nun denetiminin Osmanlı’ya geçmesi'
+        ],
+        maarif: 'Halifeliğin Osmanlı’ya geçişi ve İslam coğrafyasındaki siyasi liderliği kavratır.'
+      },
+      {
+        order: '10. Padişah',
+        name: 'I. Süleyman (Kanuni Sultan Süleyman)',
+        initials: 'KS',
+        reign: '1520 – 1566',
+        title: 'Kanuni / Muhteşem',
+        place: 'Belgrad • Mohaç • Preveze',
+        highlight: '1526 Mohaç & 1538 Preveze',
+        portraitUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e9/EmperorSuleiman.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',
+        life: '46 yıl süren saltanatıyla en uzun süre tahtta kalan Osmanlı padişahıdır. Hukuk düzenlemeleri, seferleri, donanma gücü ve Mimar Sinan’ın eserleriyle Yükselme Dönemi’nin zirvesini temsil eder.',
+        events: [
+          '1521 Belgrad ve 1526 Mohaç Meydan Savaşı ile Orta Avrupa’da üstünlük',
+          '1538 Preveze Deniz Zaferi ile Akdeniz’in Türk gölü haline gelmesi',
+          'Trablusgarp ve Cezayir’in hakimiyet altına alınması'
+        ],
+        reforms: [
+          'Hukuk ve tımar düzenlemelerinin sistematik hale getirilmesi',
+          'Mimar Sinan’ın Süleymaniye Külliyesi başta olmak üzere pek çok eserin inşa edilmesi'
+        ],
+        maarif: 'Kanun, adalet, deniz hakimiyeti ve kültür-sanat zirvesini bir arada sunar.'
+      },
+      {
+        order: '11. Padişah',
+        name: 'II. Selim',
+        initials: 'S2',
+        reign: '1566 – 1574',
+        title: 'Sarı Selim',
+        place: 'Edirne • Kıbrıs • Tunus',
+        highlight: '1571 Kıbrıs’ın Fethi',
+        portraitUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Selim_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',
+        life: 'Kanuni sonrası tahta çıkan II. Selim döneminde Sokullu Mehmed Paşa’nın devlet yönetimindeki etkinliği sürerken Doğu Akdeniz’de Kıbrıs fethedildi.',
+        events: [
+          '1571 Kıbrıs’ın fethedilerek Doğu Akdeniz güvenliğinin güçlendirilmesi',
+          '1571 İnebahtı Deniz Savaşı sonrası donanmanın kısa sürede yeniden inşa edilmesi',
+          '1574 Tunus’un Osmanlı topraklarına katılması'
+        ],
+        reforms: [
+          'Edirne’de Mimar Sinan’a Selimiye Camii’nin yaptırılması',
+          'Karadeniz ile Don-Volga nehirleri arasında kanal projelerinin gündeme gelmesi'
+        ],
+        maarif: 'Selimiye Camii ve donanmanın yeniden inşa gücü üzerinden mimari ve denizcilik sürekliliğini gösterir.'
+      },
+      {
+        order: '12. Padişah',
+        name: 'III. Murad',
+        initials: 'M4',
+        reign: '1574 – 1595',
+        title: 'İlim ve Sanat Hamisi',
+        place: 'İstanbul • Topkapı • Rasathane',
+        highlight: '1578 Kafkasya & Bilim',
+        portraitUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Sultan_Murad_III.jpeg?utm_source=tr.wikipedia.org&utm_campaign=index&utm_content=original',
+        life: 'Yükselme Dönemi’nin son yıllarında doğuda ve batıda geniş sınırların korunduğu, sarayda nakkaşlık, hattatlık ve astronomi çalışmalarının desteklendiği padişahtır.',
+        events: [
+          '1578’de başlayan doğu seferleriyle Kafkasya ve Azerbaycan yönünde ilerleyiş',
+          'Fas ile diplomatik ve ticari ilişkilerin geliştirilmesi',
+          '1579 Sokullu Mehmed Paşa’nın vefatıyla Yükselme Dönemi’nin kapanışı'
+        ],
+        reforms: [
+          'Takiyüddin’in İstanbul Rasathanesi çalışmalarının desteklenmesi',
+          'Saray nakkaşhanesinde minyatür ve tezhip sanatının gelişmesi'
+        ],
+        maarif: 'Bilim, rasathane çalışmaları ve Yükselme’den yeni arayışlara geçiş sürecini gösterir.'
+      }
+    ];
+
+    let selectedSultanIdx = 0;
+    let sultanAutoInterval = null;
+    let sultanTimelineEnabled = true;
+    let sultanDetailPanelEnabled = true;
+
+    function createFallbackPortraitSvg(s) {
+      const safeName = escapeHtmlText(s.name);
+      const safeInit = escapeHtmlText(s.initials || 'OS');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3D2516"/><stop offset="100%" stop-color="#1C110A"/></linearGradient></defs><rect width="120" height="120" fill="url(#bg)"/><circle cx="60" cy="44" r="20" fill="#8B261D" stroke="#D4AF37" stroke-width="2.5"/><path d="M24 106 C28 78, 92 78, 96 106 Z" fill="#2B1A10" stroke="#D4AF37" stroke-width="2.5"/><rect x="36" y="18" width="48" height="12" rx="6" fill="#D4AF37"/><text x="60" y="96" text-anchor="middle" fill="#F3DC94" font-family="Georgia,serif" font-size="16" font-weight="bold">${safeInit}</text><title>${safeName}</title></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function createSultanPortraitImgHtml(s, imgClass) {
+      const fallbackSrc = createFallbackPortraitSvg(s);
+      return `<img src="${s.portraitUrl}" alt="${escapeHtmlText(s.name)} Portresi" referrerpolicy="no-referrer" loading="lazy" class="${imgClass}" onerror="this.onerror=null;this.src='${fallbackSrc}';">`;
+    }
+
+    function syncSultanCheckboxes() {
+      const c1 = document.getElementById('sultanTimelineCheckbox');
+      const c2 = document.getElementById('slideSultanCheckbox');
+      const d1 = document.getElementById('sultanDetailPanelCheckbox');
+      const d2 = document.getElementById('slideDetailPanelCheckbox');
+      if (c1) c1.checked = sultanTimelineEnabled;
+      if (c2) c2.checked = sultanTimelineEnabled;
+      if (d1) d1.checked = sultanDetailPanelEnabled;
+      if (d2) d2.checked = sultanDetailPanelEnabled;
+    }
+
+    function toggleSultanTimelineEnabled(enabled) {
+      sultanTimelineEnabled = Boolean(enabled);
+      syncSultanCheckboxes();
+
+      if (!sultanTimelineEnabled && sultanAutoInterval) {
+        clearInterval(sultanAutoInterval);
+        sultanAutoInterval = null;
+        const icon = document.getElementById('sultanAutoIcon');
+        const text = document.getElementById('sultanAutoText');
+        if (icon) icon.className = 'fa-solid fa-play';
+        if (text) text.textContent = 'Otomatik İlerle';
+      }
+
+      const siteBody = document.getElementById('sultanTimelineCollapsibleBody');
+      const siteNotice = document.getElementById('sultanTimelineClosedNotice');
+      const slideTrack = document.getElementById('slideSultanTrack');
+      const slideDetail = document.getElementById('slideSultanDetailPreview');
+      const slideNotice = document.getElementById('slideSultanClosedNotice');
+
+      if (siteBody) siteBody.classList.toggle('hidden', !sultanTimelineEnabled);
+      if (siteNotice) siteNotice.classList.toggle('hidden', sultanTimelineEnabled);
+      if (slideTrack) slideTrack.classList.toggle('hidden', !sultanTimelineEnabled);
+      if (slideDetail) slideDetail.classList.toggle('hidden', !sultanTimelineEnabled || !sultanDetailPanelEnabled);
+      if (slideNotice) slideNotice.classList.toggle('hidden', sultanTimelineEnabled);
+    }
+
+    function toggleSultanDetailPanelEnabled(enabled) {
+      sultanDetailPanelEnabled = Boolean(enabled);
+      syncSultanCheckboxes();
+
+      const sumBox = document.getElementById('sultanSummaryBox');
+      const sumNotice = document.getElementById('sultanDetailPanelClosedNotice');
+      const slideDetail = document.getElementById('slideSultanDetailPreview');
+
+      if (sumBox) sumBox.classList.toggle('hidden', !sultanDetailPanelEnabled);
+      if (sumNotice) sumNotice.classList.toggle('hidden', sultanDetailPanelEnabled);
+      if (slideDetail) slideDetail.classList.toggle('hidden', !sultanTimelineEnabled || !sultanDetailPanelEnabled);
+    }
+
+    function buildSultanCardsHtml(variant) {
+      return sultansList
+        .map((s, idx) => {
+          const isSel = idx === selectedSultanIdx;
+          const cardStyle =
+            variant === 'slide'
+              ? isSel
+                ? 'bg-ottoman-tile border-2 border-ottoman-gold text-white'
+                : 'bg-ottoman-navy/90 hover:bg-ottoman-tile/80 border border-ottoman-gold/40 text-amber-100'
+              : isSel
+                ? 'bg-ottoman-tile border-2 border-ottoman-gold text-white'
+                : 'bg-ottoman-deep/90 hover:bg-ottoman-tile/70 border border-ottoman-gold/35 text-amber-100';
+
+          return `
+            <button type="button" onclick="openSultanDetail(${idx})" onmouseenter="highlightSultan(${idx})" class="sultan-node sultan-card-btn rounded-2xl p-3 ${cardStyle} ${isSel ? 'is-selected' : ''}" aria-label="${s.name} (${s.reign}) detaylarını aç">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-ottoman-gold/20 text-ottoman-goldLight mb-2">
+                ${s.reign}
+              </span>
+              <div class="sultan-portrait-frame sultan-avatar-ring mb-2.5" style="animation-delay:${(idx * 0.25).toFixed(2)}s">
+                <div class="sultan-avatar-inner">
+                  ${createSultanPortraitImgHtml(s, 'w-full h-full object-cover object-top')}
+                </div>
+              </div>
+              <div class="font-display font-extrabold text-sm leading-snug text-white line-clamp-1">${s.name}</div>
+              <div class="text-[11px] font-semibold text-ottoman-goldLight mt-0.5 line-clamp-1">${s.title}</div>
+              <div class="mt-2 text-[10px] font-bold px-2 py-1 rounded-lg bg-black/35 text-amber-100/90 w-full truncate">
+                ${s.highlight}
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function updateSultanProgressBar() {
+      const s = sultansList[selectedSultanIdx] || sultansList[0];
+      const statusEl = document.getElementById('sultanLineStatus');
+      const fillEl = document.getElementById('sultanLineFill');
+      const boxEl = document.getElementById('sultanSummaryBox');
+      const slidePreviewEl = document.getElementById('slideSultanDetailPreview');
+
+      if (statusEl) {
+        statusEl.textContent = `${selectedSultanIdx + 1} / ${sultansList.length} • ${s.name} (${s.reign})`;
+      }
+      if (fillEl) {
+        const pct = (((selectedSultanIdx + 1) / sultansList.length) * 100).toFixed(2);
+        fillEl.style.width = `${pct}%`;
+      }
+      if (boxEl) {
+        boxEl.innerHTML = `
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+            <div class="w-14 h-14 rounded-full bg-ottoman-tile border-2 border-ottoman-gold flex items-center justify-center shrink-0 overflow-hidden">
+              ${createSultanPortraitImgHtml(s, 'w-full h-full object-cover object-top')}
+            </div>
+            <div class="min-w-0 space-y-1">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-ottoman-gold">
+                Seçili Hükümdar • ${s.order} (${s.reign}) • ${s.place}
+              </div>
+              <div class="font-display font-extrabold text-lg sm:text-xl text-white">
+                ${s.name} — <span class="text-ottoman-goldLight">${s.title}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">${s.life}</p>
+              <p class="text-xs text-ottoman-goldLight/95">
+                <strong>Öne Çıkan:</strong> ${s.events[0]} • <strong>Maarif:</strong> ${s.maarif}
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="openSultanDetail(${selectedSultanIdx})" class="px-4 py-2.5 rounded-xl bg-ottoman-gold hover:bg-amber-400 text-ottoman-navy font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition shrink-0">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Tam Biyografiyi Aç</span>
+          </button>
+        `;
+      }
+      if (slidePreviewEl) {
+        slidePreviewEl.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <div class="w-9 h-9 rounded-full border border-ottoman-gold overflow-hidden shrink-0">
+              ${createSultanPortraitImgHtml(s, 'w-full h-full object-cover object-top')}
+            </div>
+            <div class="min-w-0">
+              <strong class="text-ottoman-gold">${s.name} (${s.reign}):</strong>
+              <span class="text-amber-100/90">${s.life}</span>
+            </div>
+          </div>
+          <button type="button" onclick="openSultanDetail(${selectedSultanIdx})" class="px-3 py-1.5 rounded-lg bg-ottoman-gold text-ottoman-navy font-extrabold shrink-0">
+            Detay Penceresi
+          </button>
+        `;
+      }
+    }
+
+    function renderSultanTimelines() {
+      const siteTrack = document.getElementById('siteSultanTrack');
+      const slideTrack = document.getElementById('slideSultanTrack');
+      if (siteTrack) siteTrack.innerHTML = buildSultanCardsHtml('site');
+      if (slideTrack) slideTrack.innerHTML = buildSultanCardsHtml('slide');
+      updateSultanProgressBar();
+      toggleSultanTimelineEnabled(sultanTimelineEnabled);
+      toggleSultanDetailPanelEnabled(sultanDetailPanelEnabled);
+    }
+
+    function scrollSultanBar(target, delta) {
+      const track = document.getElementById(target === 'slide' ? 'slideSultanTrack' : 'siteSultanTrack');
+      if (track) {
+        track.scrollBy({ left: delta, behavior: 'smooth' });
+      }
+    }
+
+    function toggleSultanAutoAdvance() {
+      if (!sultanTimelineEnabled) return;
+      const icon = document.getElementById('sultanAutoIcon');
+      const text = document.getElementById('sultanAutoText');
+
+      if (sultanAutoInterval) {
+        clearInterval(sultanAutoInterval);
+        sultanAutoInterval = null;
+        if (icon) icon.className = 'fa-solid fa-play';
+        if (text) text.textContent = 'Otomatik İlerle';
+        return;
+      }
+
+      if (icon) icon.className = 'fa-solid fa-pause';
+      if (text) text.textContent = 'Durdur';
+
+      sultanAutoInterval = setInterval(() => {
+        selectedSultanIdx = (selectedSultanIdx + 1) % sultansList.length;
+        renderSultanTimelines();
+        const track = document.getElementById('siteSultanTrack');
+        if (track && track.children[selectedSultanIdx]) {
+          track.children[selectedSultanIdx].scrollIntoView({
+            behavior: 'smooth',
+            inline: 'center',
+            block: 'nearest'
+          });
+        }
+      }, 2200);
+    }
+
+    function openSultanDetail(idx) {
+      selectedSultanIdx = (idx + sultansList.length) % sultansList.length;
+      const s = sultansList[selectedSultanIdx];
+      const modal = document.getElementById('sultanDetailModal');
+      if (!modal || !s) return;
+
+      document.getElementById('modalSultanAvatar').innerHTML = createSultanPortraitImgHtml(s, 'w-full h-full object-cover object-top');
+      document.getElementById('modalSultanMeta').textContent = `${s.order} • ${s.place}`;
+      document.getElementById('modalSultanTitle').textContent = s.name;
+      document.getElementById('modalSultanSubtitle').textContent = `Saltanat: ${s.reign} • ${s.title}`;
+
+      document.getElementById('modalSultanContent').innerHTML = `
+        <div class="bg-white rounded-2xl p-4 border border-ottoman-gold/40 space-y-1.5">
+          <h4 class="font-display font-bold text-base sm:text-lg text-ottoman-navy">
+            <i class="fa-solid fa-user-check text-ottoman-crimson mr-1.5"></i> Hayatı ve Saltanat Dönemi
+          </h4>
+          <p class="text-sm text-ottoman-ink leading-relaxed">${s.life}</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-ottoman-gold/40 space-y-2">
+            <h4 class="font-display font-bold text-base text-ottoman-navy">
+              <i class="fa-solid fa-shield-halved text-ottoman-crimson mr-1.5"></i> Önemli Olaylar ve Fetihler
+            </h4>
+            <ul class="space-y-1.5 text-sm text-ottoman-ink">
+              ${s.events.map(item => `<li>• ${item}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-ottoman-gold/40 space-y-2">
+            <h4 class="font-display font-bold text-base text-ottoman-navy">
+              <i class="fa-solid fa-landmark text-ottoman-tile mr-1.5"></i> Islahat, Kurum ve Eserler
+            </h4>
+            <ul class="space-y-1.5 text-sm text-ottoman-ink">
+              ${s.reforms.map(item => `<li>• ${item}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-ottoman-navy text-ottoman-goldLight rounded-2xl p-4 border border-ottoman-gold">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-ottoman-gold mb-1">
+            <i class="fa-solid fa-graduation-cap mr-1"></i> 7. Sınıf Maarif Modeli Bağlantısı
+          </div>
+          <p class="text-sm text-white font-medium">${s.maarif}</p>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      renderSultanTimelines();
+    }
+
+    function closeSultanModal() {
+      const modal = document.getElementById('sultanDetailModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function closeSultanModalOnBackdrop(event) {
+      if (event.target && event.target.id === 'sultanDetailModal') {
+        closeSultanModal();
+      }
+    }
+
+    function stepSultanDetail(delta) {
+      openSultanDetail(selectedSultanIdx + delta);
+    }
+
+    // =========================================================================
+    // 4. AKILLI TAHTA SLAYT VERİLERİ & MOTORU
+    // =========================================================================
+    const presentationSlides = [
+      {
+        badge: '1. Slayt • 1299 – 1453',
+        title: 'Kuruluş Dönemi: Beylikten Devlete',
+        subtitle: 'Söğüt’ten Rumeli’ye uzanan siyasi ve toplumsal temeller',
+        bullets: [
+          '<strong>1299 Kuruluş & Ahilik:</strong> Osman Bey döneminde beylik güçlendi; Şeyh Edebali ve Ahilerin desteği toplumsal birliği artırdı.',
+          '<strong>1326 Bursa & 1353 Çimpe:</strong> Bursa başkent yapıldı; Çimpe Kalesi ile Rumeli’de kalıcı geçiş sağlandı.',
+          '<strong>İskân ve İstimalet:</strong> Balkanlarda adaletli yönetim ve Türkmen yerleşimiyle kalıcılık sağlandı.'
+        ],
+        note: 'Maarif Odağı: SB.7.3.1 • Kuruluş dinamikleri ve toplumsal dayanışma.'
+      },
+      {
+        badge: '2. Slayt • 1453',
+        title: 'Fatih Sultan Mehmet ve İstanbul’un Fethi',
+        subtitle: 'Orta Çağ’ın kapanıp Yeni Çağ’ın açıldığı dönüm noktası',
+        bullets: [
+          '<strong>29 Mayıs 1453:</strong> II. Mehmed’in fethettiği İstanbul ile Doğu Roma İmparatorluğu sona erdi.',
+          '<strong>Jeopolitik Güç:</strong> Karadeniz-Akdeniz ticaret hatları ve boğazların kontrolü Osmanlı’ya geçti.',
+          '<strong>Cihan Devleti:</strong> Osmanlı, üç kıtaya yayılan güçlü bir imparatorluk kimliği kazandı.'
+        ],
+        note: '“Ya ben İstanbul’u alırım, ya İstanbul beni alır.”'
+      },
+      {
+        badge: '3. Slayt • 1453 – 1579',
+        title: 'Yükselme Dönemi: Kara ve Deniz Hakimiyeti',
+        subtitle: 'Halifelik, Orta Avrupa seferleri ve Akdeniz üstünlüğü',
+        bullets: [
+          '<strong>1516–1517 Mısır Seferi:</strong> Yavuz Sultan Selim döneminde Halifelik Osmanlı’ya geçti; hazine güçlendi.',
+          '<strong>1521 Belgrad & 1526 Mohaç:</strong> Kanuni Sultan Süleyman döneminde Orta Avrupa’da üstünlük kuruldu.',
+          '<strong>1538 Preveze:</strong> Barbaros Hayrettin Paşa’nın zaferiyle Akdeniz’de Türk hakimiyeti pekişti.'
+        ],
+        note: 'Maarif Odağı: SB.7.3.1 • Yükselme döneminin siyasi ve askeri gelişmeleri.'
+      },
+      {
+        badge: '4. Slayt • 1699 – 1908',
+        title: '17.–19. Yüzyıl Islahatları ve Meşrutiyet',
+        subtitle: 'Değişen dünya dengelerine karşı yenileşme adımları',
+        bullets: [
+          '<strong>1699 Karlofça & 1718 Lale Devri:</strong> Batı’da ilk büyük toprak kaybı yaşandı; matbaa ve elçilikler açıldı.',
+          '<strong>1839 Tanzimat & 1856 Islahat:</strong> Kanun üstünlüğü ve vatandaşlık hakları alanında fermanlar ilan edildi.',
+          '<strong>1876 I. Meşrutiyet & 1908 II. Meşrutiyet:</strong> Kanun-i Esasi ile anayasal yönetim ve meclis süreci başladı.'
+        ],
+        note: 'Maarif Odağı: Modernleşme ve demokratikleşme adımları.'
+      },
+      {
+        badge: '5. Slayt • Modül 1 (Tamamlandı ✓)',
+        title: 'Osmanlı Kültür, Sanat ve Mimari Mirası',
+        subtitle: 'Mimar Sinan, külliyeler, vakıflar ve geleneksel sanatlar',
+        bullets: [
+          '<strong>Mimar Sinan Eserleri:</strong> Süleymaniye ve Selimiye camileri ile külliyeler şehircilik ve mühendislik şaheserleridir.',
+          '<strong>Geleneksel Sanatlar:</strong> Hat, tezhip, ebru ve çini sanatları estetik mirası yaşattı.',
+          '<strong>Vakıf Medeniyeti:</strong> Eğitim, sağlık ve yardımlaşma vakıflarla toplumsal dayanışma içinde yürütüldü.'
+        ],
+        note: 'Modül 1 Durumu: Tamamlandı ✓'
+      },
+      {
+        badge: '6. Slayt • Modül 2 (Tamamlandı ✓)',
+        title: 'Osmanlı Bilim, Eğitim ve Devlet Teşkilatı',
+        subtitle: 'Medrese, Enderun, bilim insanları, Divan ve Tımar',
+        bullets: [
+          '<strong>Eğitim Kurumları:</strong> Sahn-ı Seman medreseleri ve Enderun Mektebi ilim ve devlet adamı yetiştirdi.',
+          '<strong>Bilim İnsanları:</strong> Ali Kuşçu (astronomi/matematik), Piri Reis (haritacılık/denizcilik) ve Takiyüddin (rasathane).',
+          '<strong>Divan ve Tımar:</strong> Divan-ı Hümayun devlet işlerini yürüttü; Tımar sistemi üretim ve askerliği destekledi.'
+        ],
+        note: 'Modül 2 Durumu: Tamamlandı ✓'
+      }
+    ];
+
+    let currentSlideIdx = 0;
+    let touchStartX = 0;
+
+    function initSlideJumpSelect() {
+      const sel = document.getElementById('slideJumpSelect');
+      if (!sel) return;
+      sel.innerHTML = presentationSlides
+        .map((sl, i) => `<option value="${i}">${i + 1}. ${sl.title}</option>`)
+        .join('');
+    }
+
+    function renderCurrentSlide() {
+      const sl = presentationSlides[currentSlideIdx];
+      const card = document.getElementById('activeSlideCard');
+      const counter = document.getElementById('slideCounterLabel');
+      const dots = document.getElementById('slideIndicatorDots');
+      const sel = document.getElementById('slideJumpSelect');
+
+      if (!sl || !card) return;
+
+      card.innerHTML = `
+        <div class="space-y-4 smartboard-safe">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ottoman-gold/40 pb-3">
+            <span class="px-3 py-1 rounded-full bg-ottoman-crimson text-white text-xs font-extrabold uppercase tracking-wider">
+              ${sl.badge}
+            </span>
+            <span class="text-xs font-bold text-ottoman-muted">Yapımcı: Umut Ege</span>
+          </div>
+
+          <div>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-ottoman-navy">
+              ${sl.title}
+            </h2>
+            <p class="text-sm sm:text-lg text-ottoman-muted font-medium mt-1">
+              ${sl.subtitle}
+            </p>
+          </div>
+
+          <ul class="space-y-2.5 bg-white/90 rounded-2xl p-4 sm:p-5 border border-ottoman-gold/40 text-sm sm:text-lg text-ottoman-ink">
+            ${sl.bullets.map(b => `<li class="leading-relaxed">• ${b}</li>`).join('')}
+          </ul>
+
+          <div class="bg-ottoman-navy text-ottoman-goldLight rounded-xl px-4 py-3 text-xs sm:text-sm font-bold flex items-center justify-between gap-2">
+            <span><i class="fa-solid fa-bookmark text-ottoman-gold mr-1.5"></i>${sl.note}</span>
+            <span>${currentSlideIdx + 1} / ${presentationSlides.length}</span>
+          </div>
+        </div>
+      `;
+
+      if (counter) counter.textContent = `${currentSlideIdx + 1} / ${presentationSlides.length}`;
+      if (sel) sel.value = String(currentSlideIdx);
+
+      if (dots) {
+        dots.innerHTML = presentationSlides
+          .map((_, idx) => `
+            <button type="button" onclick="goToSlideIndex(${idx})" class="h-2.5 rounded-full transition-all ${
+              idx === currentSlideIdx ? 'w-6 bg-ottoman-gold' : 'w-2.5 bg-amber-100/35 hover:bg-amber-100/70'
+            }" aria-label="Slayt ${idx + 1}"></button>
+          `)
+          .join('');
+      }
+    }
+
+    function goToSlideIndex(idx) {
+      currentSlideIdx = Math.min(presentationSlides.length - 1, Math.max(0, Number(idx) || 0));
+      renderCurrentSlide();
+      clearSlideCanvas();
+    }
+
+    function nextSlide() {
+      currentSlideIdx = (currentSlideIdx + 1) % presentationSlides.length;
+      renderCurrentSlide();
+      clearSlideCanvas();
+    }
+
+    function prevSlide() {
+      currentSlideIdx = (currentSlideIdx - 1 + presentationSlides.length) % presentationSlides.length;
+      renderCurrentSlide();
+      clearSlideCanvas();
+    }
+
+    // =========================================================================
+    // 5. LAZER İŞARETÇİ & TAHTA KALEMİ (CANVAS)
+    // =========================================================================
+    let laserActive = false;
+    let penActive = false;
+    let penColor = '#EF4444';
+    let isDrawing = false;
+
+    function toggleSlideLaser() {
+      laserActive = !laserActive;
+      if (laserActive) {
+        penActive = false;
+        updateToolButtons();
+      }
+      const dot = document.getElementById('laserDot');
+      if (dot) dot.style.display = laserActive ? 'block' : 'none';
+      updateToolButtons();
+    }
+
+    function toggleSlidePen() {
+      penActive = !penActive;
+      if (penActive) {
+        laserActive = false;
+        const dot = document.getElementById('laserDot');
+        if (dot) dot.style.display = 'none';
+      }
+      updateToolButtons();
+    }
+
+    function disableSlideTools() {
+      laserActive = false;
+      penActive = false;
+      isDrawing = false;
+      const dot = document.getElementById('laserDot');
+      if (dot) dot.style.display = 'none';
+      updateToolButtons();
+    }
+
+    function updateToolButtons() {
+      const btnL = document.getElementById('btnSlideLaser');
+      const btnP = document.getElementById('btnSlidePen');
+      const canvas = document.getElementById('drawingCanvas');
+
+      if (btnL) {
+        btnL.className = laserActive
+          ? 'px-3 py-1.5 rounded-xl bg-red-600 text-white border border-white text-xs font-extrabold flex items-center gap-1.5 transition'
+          : 'px-3 py-1.5 rounded-xl bg-ottoman-navy hover:bg-ottoman-tile text-white border border-ottoman-gold/40 text-xs font-extrabold flex items-center gap-1.5 transition';
+      }
+      if (btnP) {
+        btnP.className = penActive
+          ? 'px-3 py-1.5 rounded-xl bg-ottoman-gold text-ottoman-navy border border-white text-xs font-extrabold flex items-center gap-1.5 transition'
+          : 'px-3 py-1.5 rounded-xl bg-ottoman-navy hover:bg-ottoman-tile text-white border border-ottoman-gold/40 text-xs font-extrabold flex items-center gap-1.5 transition';
+      }
+      if (canvas) {
+        canvas.style.pointerEvents = penActive ? 'auto' : 'none';
+        canvas.style.cursor = penActive ? 'crosshair' : 'default';
+      }
+    }
+
+    function choosePenColor(color, btnEl) {
+      penColor = color;
+      document.querySelectorAll('.pen-swatch').forEach(el => {
+        el.classList.remove('ring-2', 'ring-white', 'opacity-100');
+        el.classList.add('opacity-75');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('opacity-75');
+        btnEl.classList.add('ring-2', 'ring-white', 'opacity-100');
+      }
+    }
+
+    function resizeSlideCanvas() {
+      const stage = document.getElementById('slideStageArea');
+      const canvas = document.getElementById('drawingCanvas');
+      if (!stage || !canvas) return;
+      canvas.width = stage.clientWidth;
+      canvas.height = Math.max(stage.clientHeight, stage.scrollHeight);
+    }
+
+    function clearSlideCanvas() {
+      const canvas = document.getElementById('drawingCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function getCanvasPoint(clientX, clientY) {
+      const canvas = document.getElementById('drawingCanvas');
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left) * (canvas.width / (rect.width || 1)),
+        y: (clientY - rect.top) * (canvas.height / (rect.height || 1))
+      };
+    }
+
+    function initCanvasEvents() {
+      const canvas = document.getElementById('drawingCanvas');
+      const stage = document.getElementById('slideStageArea');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!penActive) return;
+        isDrawing = true;
+        const pt = getCanvasPoint(e.clientX, e.clientY);
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!penActive || !isDrawing) return;
+        const pt = getCanvasPoint(e.clientX, e.clientY);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (isDrawing) {
+          isDrawing = false;
+          ctx.closePath();
+        }
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!laserActive) return;
+        const dot = document.getElementById('laserDot');
+        if (dot) {
+          dot.style.left = `${e.clientX}px`;
+          dot.style.top = `${e.clientY}px`;
+        }
+      });
+
+      if (stage) {
+        stage.addEventListener('touchstart', (e) => {
+          if (penActive || !e.touches || e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+
+        stage.addEventListener('touchend', (e) => {
+          if (penActive || !e.changedTouches || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 70) {
+            if (dx < 0) nextSlide();
+            else prevSlide();
+          }
+        }, { passive: true });
+      }
+
+      window.addEventListener('resize', resizeSlideCanvas);
+    }
+
+    // =========================================================================
+    // 6. ETKİLEŞİMLİ KAVRAM KARTLARI
+    // =========================================================================
+    const conceptCardsData = [
+      {
+        term: 'İstimalet Politikası',
+        tag: 'Hoşgörü & Adalet',
+        meaning: 'Fethedilen bölgelerdeki halklara adaletli ve hoşgörülü davranarak güven ortamı oluşturma politikasıdır.'
+      },
+      {
+        term: 'İskân Politikası',
+        tag: 'Yerleştirme',
+        meaning: 'Fethedilen topraklara göçebe Türkmenlerin yerleştirilerek bölgenin Türkleştirilmesi ve kalıcı hale getirilmesidir.'
+      },
+      {
+        term: 'Sahn-ı Seman & Enderun',
+        tag: 'Eğitim Kurumları',
+        meaning: 'Sahn-ı Seman yüksek medrese eğitimi, Enderun ise saray içinde yetenekli öğrencileri yetiştiren eğitim ocağıdır.'
+      },
+      {
+        term: 'Tımar Sistemi',
+        tag: 'Üretim & Ordu',
+        meaning: 'Devlet arazilerinin gelirlerinin hizmet karşılığı dirlik sahiplerine verilmesiyle üretim ve asker sağlanan sistemdir.'
+      }
+    ];
+
+    function renderConceptCards() {
+      const grid = document.getElementById('flashcardsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = conceptCardsData
+        .map((c, i) => `
+          <div id="conceptCard${i}" onclick="this.classList.toggle('flipped')" class="flip-card h-56 smartboard-safe" role="button" tabindex="0" aria-label="${c.term} kartını çevir">
+            <div class="flip-card-inner">
+              <div class="flip-card-front bg-white border-2 border-ottoman-gold shadow-md">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-crimson">${c.tag}</span>
+                <h3 class="font-display font-extrabold text-xl text-ottoman-navy">${c.term}</h3>
+                <span class="text-xs font-bold text-ottoman-muted">
+                  <i class="fa-solid fa-hand-pointer mr-1"></i> Çevirmek için tıklayın
+                </span>
+              </div>
+              <div class="flip-card-back ottoman-pattern text-white border-2 border-ottoman-gold shadow-md">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-gold">${c.term}</span>
+                <p class="text-sm text-amber-100 leading-relaxed">${c.meaning}</p>
+                <span class="text-[11px] text-ottoman-goldLight">Tekrar tıklayarak çevirin</span>
+              </div>
+            </div>
+          </div>
+        `)
+        .join('');
+    }
+
+    // =========================================================================
+    // 7. 10 SORULUK (100 PUAN) 7. SINIF MAARİF MODELİ SINAVI
+    // =========================================================================
+    const quizQuestions = [
+      {
+        q: 'Osmanlı Beyliği’nin kısa sürede büyüyüp devletleşmesinde Rumeli’deki gayrimüslim halka adaletle yaklaşılmasını ifade eden politika hangisidir?',
+        options: ['İltizam', 'İstimalet', 'Müsadere', 'Salyane'],
+        correct: 1,
+        explain: 'İstimalet politikası, fethedilen yerlerde halka adalet ve hoşgörüyle yaklaşarak Osmanlı’ya bağlılığı güçlendirmiştir.'
+      },
+      {
+        q: '1453 yılında İstanbul’un fethedilmesinin dünya tarihi açısından temel sonucu nedir?',
+        options: [
+          'Orta Çağ kapanmış, Yeni Çağ başlamıştır.',
+          'Coğrafi Keşifler sona ermiştir.',
+          'İlk Meşrutiyet ilan edilmiştir.',
+          'Osmanlı Devleti yıkılmıştır.'
+        ],
+        correct: 0,
+        explain: 'İstanbul’un fethi (1453) ile Bizans yıkılmış, Orta Çağ sona ermiş ve Yeni Çağ başlamıştır.'
+      },
+      {
+        q: '1516 Mercidabık ve 1517 Ridaniye seferleri sonucunda hangi gelişme yaşanmıştır?',
+        options: [
+          'Karlofça Antlaşması imzalanmıştır.',
+          'Halifelik Osmanlı’ya geçmiş ve Mısır alınmıştır.',
+          'Tanzimat Fermanı ilan edilmiştir.',
+          'Söğüt beylik merkezi olmuştur.'
+        ],
+        correct: 1,
+        explain: 'Yavuz Sultan Selim döneminde Mısır fethedilmiş ve İslam Halifeliği Osmanlı padişahlarına geçmiştir.'
+      },
+      {
+        q: 'Osmanlı Devleti’nin Batı’da ilk kez büyük çaplı toprak kaybettiği antlaşma aşağıdakilerden hangisidir?',
+        options: ['1699 Karlofça Antlaşması', '1538 Preveze Antlaşması', '1453 İstanbul Fethi', '1326 Bursa Antlaşması'],
+        correct: 0,
+        explain: '1699 Karlofça Antlaşması ile Osmanlı Devleti Batı’da ilk büyük toprak kayıplarını yaşamıştır.'
+      },
+      {
+        q: 'Kanun üstünlüğü, can-mal-namus güvenliği ve vergide düzen ilkelerini getiren belge hangisidir?',
+        options: ['Islahat Fermanı', 'Tanzimat Fermanı', 'Sened-i İttifak', 'Mütareke'],
+        correct: 1,
+        explain: '1839’da ilan edilen Tanzimat Fermanı ile hukuk ve kanun üstünlüğü alanında önemli adımlar atılmıştır.'
+      },
+      {
+        q: 'Mimar Sinan’ın “ustalık eserim” olarak nitelendirdiği ve Edirne’de bulunan yapı hangisidir?',
+        options: ['Selimiye Camii', 'Çimpe Kalesi', 'Anadolu Hisarı', 'İznik Medresesi'],
+        correct: 0,
+        explain: 'Edirne’deki Selimiye Camii, Mimar Sinan’ın ustalık eseridir.'
+      },
+      {
+        q: 'Eğitim, sağlık, yoksullara yardım ve şehir hizmetlerinin toplumsal dayanışmayla yürütülmesini sağlayan kurum hangisidir?',
+        options: ['Vakıf', 'Kadı', 'Sipahi', 'Voyvoda'],
+        correct: 0,
+        explain: 'Vakıflar aracılığıyla cami, medrese, darüşşifa ve imaret gibi pek çok sosyal kurum yaşatılmıştır.'
+      },
+      {
+        q: 'Fatih Sultan Mehmet döneminde İstanbul’da kurulan yüksek medrese külliyesi hangisidir?',
+        options: ['Sahn-ı Seman', 'Darülfünun', 'Mekteb-i Mülkiye', 'Nizam-ı Cedit'],
+        correct: 0,
+        explain: 'Sahn-ı Seman Medreseleri, Fatih döneminde açılan önemli bilim ve eğitim kurumudur.'
+      },
+      {
+        q: 'Osmanlı’da denizcilik ve haritacılık alanında “Kitab-ı Bahriye” ve dünya haritasıyla tanınan bilim insanı kimdir?',
+        options: ['Piri Reis', 'Kâtip Çelebi', 'İbrahim Müteferrika', 'Hazerfen'],
+        correct: 0,
+        explain: 'Piri Reis, denizcilik ve haritacılık alanındaki çalışmalarıyla öne çıkar.'
+      },
+      {
+        q: 'Devlet arazilerinin gelirlerinin hizmet karşılığı dirlik sahiplerine verilerek üretim ve asker sağlanan sistem hangisidir?',
+        options: ['Tımar Sistemi', 'Kapitülasyon', 'İltizam', 'Meşrutiyet'],
+        correct: 0,
+        explain: 'Tımar Sistemi hem tarımsal üretimin sürekliliğini sağlamış hem de hazineye yük olmadan asker yetiştirmiştir.'
+      }
+    ];
+
+    let quizAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      if (!container) return;
+
+      container.innerHTML = quizQuestions
+        .map((item, qIdx) => {
+          const chosen = quizAnswers[qIdx];
+          const isAnswered = chosen !== undefined;
+
+          const optsHtml = item.options
+            .map((opt, oIdx) => {
+              let cls = 'bg-ottoman-parchment hover:bg-amber-200/70 border-ottoman-gold/40 text-ottoman-ink';
+              if (isAnswered) {
+                if (oIdx === item.correct) {
+                  cls = 'bg-emerald-100 border-emerald-600 text-emerald-950 font-extrabold';
+                } else if (oIdx === chosen) {
+                  cls = 'bg-rose-100 border-rose-600 text-rose-950 font-bold';
+                }
+              }
+              return `
+                <button type="button" onclick="selectQuizOption(${qIdx}, ${oIdx})" class="w-full text-left px-4 py-3 rounded-xl border-2 text-sm transition flex items-center justify-between gap-2 ${cls}">
+                  <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
+                  ${isAnswered && oIdx === item.correct ? '<i class="fa-solid fa-circle-check text-emerald-700"></i>' : ''}
+                  ${isAnswered && oIdx === chosen && oIdx !== item.correct ? '<i class="fa-solid fa-circle-xmark text-rose-700"></i>' : ''}
+                </button>
+              `;
+            })
+            .join('');
+
+          return `
+            <div class="bg-white rounded-2xl p-5 border border-ottoman-gold/40 shadow-sm space-y-3 smartboard-safe">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-ottoman-crimson">Soru ${qIdx + 1} / 10</span>
+                <span class="text-xs font-bold text-ottoman-muted">10 Puan</span>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-ottoman-navy">${item.q}</h3>
+              <div class="grid sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+              ${
+                isAnswered
+                  ? `<div class="rounded-xl p-3.5 text-sm ${
+                      chosen === item.correct
+                        ? 'bg-emerald-50 border border-emerald-300 text-emerald-950'
+                        : 'bg-amber-50 border border-amber-300 text-amber-950'
+                    }">
+                      <strong>${chosen === item.correct ? 'Doğru (+10 Puan):' : 'Açıklama:'}</strong> ${item.explain}
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+
+      updateQuizScoreBanner();
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function updateQuizScoreBanner() {
+      let score = 0;
+      quizQuestions.forEach((item, idx) => {
+        if (quizAnswers[idx] === item.correct) {
+          score += 10;
+        }
+      });
+
+      const badge = document.getElementById('quizScoreBadge');
+      if (badge) badge.textContent = `Puan: ${score} / 100`;
+
+      const summary = document.getElementById('quizSummaryBanner');
+      const title = document.getElementById('quizFinalTitle');
+      const msg = document.getElementById('quizFinalMessage');
+
+      if (Object.keys(quizAnswers).length === quizQuestions.length && summary) {
+        summary.classList.remove('hidden');
+        if (score >= 80) {
+          title.textContent = `Harika Başarı! (${score} / 100 Puan)`;
+          msg.textContent = '7. Sınıf Osmanlı kronolojik tarihi ve Maarif Modeli kazanımlarını çok iyi kavramışsın!';
+        } else if (score >= 50) {
+          title.textContent = `Güzel Çalışma! (${score} / 100 Puan)`;
+          msg.textContent = 'Kavram kartlarını ve padişah kronolojisini tekrar ederek puanını 100’e çıkarabilirsin.';
+        } else {
+          title.textContent = `Tekrar Zamanı! (${score} / 100 Puan)`;
+          msg.textContent = 'Zaman tüneli bölümlerini ve slaytları inceledikten sonra sınavı yeniden çözebilirsin.';
+        }
+      } else if (summary) {
+        summary.classList.add('hidden');
+      }
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // 7B. GENEL SOHBET (LOCALSTORAGE + İSTEĞE BAĞLI FIREBASE SYNC)
+    // =========================================================================
+    const CHAT_STORAGE_KEY = 'osmanli_kronoloji_genel_sohbet_v1';
+    const CHAT_NICK_KEY = 'osmanli_kronoloji_sohbet_nick_v1';
+    const ANON_NAMES = ['Anonim Yolcu', 'Söğütlü Gezgin', 'Tarih Meraklısı', 'Bursalı Okur', 'Edirneli Öğrenci'];
+
+    let chatMessages = [];
+    let chatNickname = '';
+    let firebaseChatDb = null;
+    let firebaseChatCollection = null;
+    let firebaseAddDocFn = null;
+    let firebaseDeleteDocFn = null;
+    let firebaseDocFn = null;
+
+    function getDefaultChatMessages() {
+      const nowLabel = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      return [
+        {
+          id: 'welcome-1',
+          author: 'Umut Ege (Yapımcı)',
+          text: 'Genel Sohbet odasına hoş geldiniz! Osmanlı kronolojisi, padişahlar veya 7. sınıf Maarif Modeli konuları hakkında buradan sohbet edebilirsiniz.',
+          time: nowLabel,
+          isSystem: true
+        }
+      ];
+    }
+
+    function loadChatState() {
+      try {
+        const savedNick = localStorage.getItem(CHAT_NICK_KEY);
+        if (savedNick && savedNick.trim()) {
+          chatNickname = savedNick.trim();
+        } else {
+          const picked = ANON_NAMES[Math.floor(Math.random() * ANON_NAMES.length)];
+          chatNickname = picked;
+          localStorage.setItem(CHAT_NICK_KEY, picked);
+        }
+      } catch (err) {
+        chatNickname = 'Anonim Ziyaretçi';
+      }
+
+      try {
+        const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            chatMessages = parsed;
+          } else {
+            chatMessages = getDefaultChatMessages();
+          }
+        } else {
+          chatMessages = getDefaultChatMessages();
+        }
+      } catch (err) {
+        chatMessages = getDefaultChatMessages();
+      }
+
+      const nickInput = document.getElementById('chatNicknameInput');
+      if (nickInput) nickInput.value = chatNickname;
+    }
+
+    function persistChatMessages() {
+      try {
+        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chatMessages.slice(-150)));
+      } catch (err) {
+        console.error('Sohbet geçmişi kaydedilemedi:', err);
+      }
+    }
+
+    function saveChatNickname(val) {
+      const cleaned = String(val || '').trim().slice(0, 28);
+      chatNickname = cleaned || 'Anonim Ziyaretçi';
+      try {
+        localStorage.setItem(CHAT_NICK_KEY, chatNickname);
+      } catch (err) {
+        console.error('Takma ad kaydedilemedi:', err);
+      }
+    }
+
+    function escapeHtmlText(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderGeneralChat() {
+      const listEl = document.getElementById('generalChatMessages');
+      const countBadge = document.getElementById('chatMessageCountBadge');
+      const searchInput = document.getElementById('chatSearchInput');
+      if (!listEl) return;
+
+      const queryText = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+      const filtered = queryText
+        ? chatMessages.filter(m =>
+            String(m.author || '').toLowerCase().includes(queryText) ||
+            String(m.text || '').toLowerCase().includes(queryText)
+          )
+        : chatMessages;
+
+      if (countBadge) {
+        countBadge.textContent = `${chatMessages.length} Mesaj`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center text-ottoman-muted py-8">
+            <i class="fa-regular fa-comment-dots text-3xl mb-2 text-ottoman-gold"></i>
+            <p class="text-sm font-bold">Gösterilecek mesaj bulunamadı.</p>
+            <p class="text-xs mt-1">Arama filtresini temizleyebilir veya yeni bir mesaj yazabilirsiniz.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(m => {
+          const safeAuthor = escapeHtmlText(m.author || 'Anonim');
+          const safeText = escapeHtmlText(m.text || '');
+          const safeTime = escapeHtmlText(m.time || '');
+          const isMine = !m.isSystem && m.author === chatNickname;
+          const bubbleCls = m.isSystem
+            ? 'bg-ottoman-parchment border border-ottoman-gold/60 text-ottoman-ink'
+            : isMine
+              ? 'bg-ottoman-navy text-white border border-ottoman-gold ml-auto max-w-[92%] sm:max-w-[80%]'
+              : 'bg-white text-ottoman-ink border border-amber-900/20 max-w-[92%] sm:max-w-[80%]';
+
+          const authorColor = isMine ? 'text-ottoman-gold' : 'text-ottoman-crimson';
+          const timeColor = isMine ? 'text-amber-100/70' : 'text-ottoman-muted';
+
+          return `
+            <div class="rounded-2xl p-3.5 shadow-sm space-y-1 smartboard-safe ${bubbleCls}">
+              <div class="flex items-center justify-between gap-3 text-xs">
+                <span class="font-extrabold ${authorColor}">
+                  <i class="fa-solid ${m.isSystem ? 'fa-crown' : 'fa-user'} mr-1"></i>${safeAuthor}
+                </span>
+                <span class="font-semibold ${timeColor}">${safeTime}</span>
+              </div>
+              <p class="text-sm leading-relaxed whitespace-pre-wrap">${safeText}</p>
+            </div>
+          `;
+        })
+        .join('');
+
+      listEl.scrollTop = listEl.scrollHeight;
+    }
+
+    async function submitGeneralChatMessage(event) {
+      if (event) event.preventDefault();
+      const nickInput = document.getElementById('chatNicknameInput');
+      const msgInput = document.getElementById('chatMessageInput');
+      if (!msgInput) return;
+
+      if (nickInput) {
+        saveChatNickname(nickInput.value);
+      }
+      const author = chatNickname || 'Anonim Ziyaretçi';
+      const text = msgInput.value.trim();
+      if (!text) return;
+
+      const newMsg = {
+        id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+        author,
+        text,
+        time: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
+        createdAt: Date.now()
+      };
+
+      chatMessages.push(newMsg);
+      persistChatMessages();
+      msgInput.value = '';
+      renderGeneralChat();
+
+      if (firebaseChatDb && firebaseChatCollection && firebaseAddDocFn) {
+        try {
+          await firebaseAddDocFn(firebaseChatCollection, {
+            author: newMsg.author,
+            text: newMsg.text,
+            time: newMsg.time,
+            createdAt: newMsg.createdAt
+          });
+        } catch (err) {
+          console.error('Firebase mesaj gönderme hatası:', err);
+        }
+      }
+    }
+
+    async function clearGeneralChat() {
+      chatMessages = getDefaultChatMessages();
+      persistChatMessages();
+      renderGeneralChat();
+
+      if (firebaseChatDb && firebaseChatCollection && firebaseDeleteDocFn && firebaseDocFn && Array.isArray(window.__osmanliChatRemoteIds)) {
+        try {
+          for (const docId of window.__osmanliChatRemoteIds) {
+            await firebaseDeleteDocFn(firebaseDocFn(firebaseChatDb, 'genel_sohbet', docId));
+          }
+        } catch (err) {
+          console.error('Firebase sohbet temizleme hatası:', err);
+        }
+      }
+    }
+
+    async function initOptionalFirebaseChat() {
+      const cfg = window.OSMANLI_CHAT_FIREBASE_CONFIG;
+      if (!cfg || !cfg.apiKey || !cfg.projectId) return;
+
+      try {
+        const [{ initializeApp }, { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy }] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+        ]);
+
+        const app = initializeApp(cfg, 'osmanli-general-chat');
+        const db = getFirestore(app);
+        const colRef = collection(db, 'genel_sohbet');
+
+        firebaseChatDb = db;
+        firebaseChatCollection = colRef;
+        firebaseAddDocFn = addDoc;
+        firebaseDeleteDocFn = deleteDoc;
+        firebaseDocFn = doc;
+
+        const badge = document.getElementById('chatSyncBadge');
+        if (badge) {
+          badge.innerHTML = '<i class="fa-solid fa-cloud-bolt text-emerald-400 mr-1"></i> Canlı Firebase Aktif';
+        }
+
+        const q = query(colRef, orderBy('createdAt', 'asc'));
+        onSnapshot(q, (snap) => {
+          const remoteList = [];
+          const ids = [];
+          snap.forEach((d) => {
+            ids.push(d.id);
+            const data = d.data() || {};
+            remoteList.push({
+              id: d.id,
+              author: data.author || 'Anonim',
+              text: data.text || '',
+              time: data.time || ''
+            });
+          });
+          window.__osmanliChatRemoteIds = ids;
+          if (remoteList.length > 0) {
+            chatMessages = remoteList;
+            persistChatMessages();
+            renderGeneralChat();
+          }
+        });
+      } catch (err) {
+        console.error('Firebase sohbet bağlantısı başlatılamadı:', err);
+      }
+    }
+
+    // =========================================================================
+    // 8. KLAVYE KISAYOLLARI & BAŞLATMA
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSultanModal();
+        if (activeMode === 'slide') {
+          switchMode('site');
+        }
+      } else if (e.key === 'f' || e.key === 'F') {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+          toggleScreenFullscreen();
+        }
+      } else if (activeMode === 'slide') {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      }
+    });
+
+    function initApp() {
+      initSlideJumpSelect();
+      renderSultanTimelines();
+      renderConceptCards();
+      loadChatState();
+      renderGeneralChat();
+      initOptionalFirebaseChat();
+      renderQuiz();
+      renderCurrentSlide();
+      initCanvasEvents();
+      applyZoomLevel();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
